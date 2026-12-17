@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design standard sample · Prospr</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* "Calm studio": same layout, refined. Warm paper, ink type, one accent, soft depth, line icons. */
+:root{
+  --paper:#FAF8F5; --surface:#FFFFFF; --line:#E8E3DC; --line2:#D9D2C8;
+  --ink:#1B1B1F; --ink2:#5F5C58; --ink3:#8C8781;
+  --accent:#2F5BEA; --accent-soft:#EEF2FE;
+  --ok:#1F7A4D; --ok-soft:#E9F4EE; --warn:#9A5B00; --warn-soft:#FBF1E1; --bad:#B42318; --bad-soft:#FBEAE8;
+  --r:14px; --shadow:0 1px 2px rgba(27,27,31,.04),0 8px 24px rgba(27,27,31,.06);
+}
+*{box-sizing:border-box} body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+.page{width:1280px;padding:28px 40px 40px}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;letter-spacing:-.01em;margin:0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:32px;margin-top:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sw div{height:54px;border-radius:10px;border:1px solid var(--line);display:flex;align-items:flex-end;padding:6px;font-size:10.5px;color:var(--ink2)}
+.type b{display:block}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:500 14px Inter,sans-serif;border-radius:10px;padding:10px 18px;border:1px solid transparent;cursor:pointer}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.secondary{background:var(--surface);color:var(--ink);border-color:var(--line2)}
+.btn.accent{background:var(--accent);color:#fff}
+.btn.quiet{background:none;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;padding:10px 4px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:500;border-radius:999px;padding:3px 10px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.bad{background:var(--bad-soft);color:var(--bad)}
+.icon{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center}
+.icon svg{width:22px;height:22px;stroke:var(--accent);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.icons{display:flex;gap:10px}
+/* sample screen */
+.screen{background:var(--paper);border:1px solid var(--line);border-radius:18px;height:640px;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;font-size:13px;color:var(--ink3)}
+.bar b{font-family:'Space Grotesk',sans-serif;color:var(--ink);font-size:15px}
+.dots{display:flex;gap:6px}.dots i{width:22px;height:4px;border-radius:2px;background:var(--line2)}.dots i.on{background:var(--ink)}
+.body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 40px 40px;text-align:center}
+.agent{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:14px;color:var(--ink2)}
+.agent .av{width:26px;height:26px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center}
+.agent .av span{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.q{font-size:38px;line-height:1.15}
+.lead{color:var(--ink2);margin:-6px 0 6px}
+.tiles{display:flex;gap:16px}
+.tile{width:220px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;text-align:left;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;transition:border-color .15s,transform .15s}
+.tile.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--shadow)}
+.tile b{font-weight:600;font-size:15px}
+.tile small{color:var(--ink2);font-size:13px;margin-top:-8px}
+.hint{font-size:12.5px;color:var(--ink3)}
+.fix{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.fix .t{flex:1;font-size:13.5px}.fix .t small{display:block;color:var(--ink3);font-size:12px}
+.ring{display:flex;align-items:center;gap:16px}
+.land{flex:1;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:0 64px 40px}
+.hero{font-size:44px;line-height:1.08;margin:10px 0 22px}.hero span{color:var(--ink3)}
+.land ul{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-direction:column;gap:14px}
+.land li{display:flex;gap:12px;color:var(--ink2);font-size:14px}.land li b{display:block;color:var(--ink);font-size:15px}
+.tick{flex:none;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center}
+.tick svg{width:16px;height:16px;stroke:var(--accent);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.score{font:600 54px 'Space Grotesk';line-height:1;margin:6px 0 10px}.score small{font-size:18px;color:var(--ink3)}
+.bar2{height:6px;border-radius:3px;background:var(--line)}.bar2 i{display:block;height:100%;border-radius:3px;background:var(--ok)}
+.plats{display:flex;gap:16px;margin-top:16px;font-size:13px;color:var(--ink2)}.plats b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="page">
+  <span class="eyebrow">Design standard · sample for approval</span>
+  <h1 style="font-size:28px;margin-top:4px">Calm studio</h1>
+  <p style="color:var(--ink2);margin:6px 0 0;max-width:760px">Same layout and flow as now, but refined: warm paper background, ink type, one blue accent, thin borders with soft depth, and simple line icons in place of cartoon stickers. Personality comes from type, spacing and a little motion, not from outlines and bright fills.</p>
+  <div class="grid">
+    <div class="stack">
+      <div class="panel stack">
+        <span class="eyebrow">Colour</span>
+        <div class="sw">
+          <div style="background:var(--paper)">Paper #FAF8F5</div><div style="background:var(--surface)">Surface #FFF</div><div style="background:var(--ink);color:#fff">Ink #1B1B1F</div><div style="background:var(--accent);color:#fff">Accent #2F5BEA</div>
+          <div style="background:var(--ok-soft)">On track</div><div style="background:var(--warn-soft)">Needs work</div><div style="background:var(--bad-soft)">Blocked</div><div style="background:var(--line)">Line #E8E3DC</div>
+        </div>
+      </div>
+      <div class="panel stack type">
+        <span class="eyebrow">Type</span>
+        <b style="font:600 30px 'Space Grotesk'">Space Grotesk · questions</b>
+        <b style="font:600 18px 'Space Grotesk'">Space Grotesk · section titles</b>
+        <span>Inter · body text, 15px, warm grey for secondary copy.</span>
+      </div>
+      <div class="panel stack">
+        <span class="eyebrow">Controls</span>
+        <div class="btns"><button class="btn primary">Continue</button><button class="btn secondary">Use demo shop</button><button class="btn accent">Fix on 3</button><button class="btn quiet">Back</button></div>
+        <div class="chips"><span class="chip ok">On track</span><span class="chip warn">Needs work</span><span class="chip bad">Blocked</span></div>
+        <div class="fix"><span class="chip bad">Blocker</span><span class="t">Add size chart<small>T4 · 3 products</small></span><button class="btn accent" style="padding:7px 14px;font-size:13px">Fix on 3</button></div>
+      </div>
+      <div class="panel stack">
+        <span class="eyebrow">Icons · 1.6px line, in a tinted square</span>
+        <div class="icons">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1-4H5z"/><path d="M5 9v10h14V9"/><path d="M10 19v-5h4v5"/></svg></span>
+          <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M8 4l-4 3 2 3 2-1v11h8V9l2 1 2-3-4-3c-1 1.5-2.2 2-4 2s-3-.5-4-2z"/></svg></span>
+          <span class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/><path d="M8 11l2 2 4-4"/></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="bar"><b>Prospr</b><span class="dots"><i class="on"></i><i></i><i></i></span><span>Question 1 of 3</span></div>
+      <div class="body">
+        <div class="agent"><span class="av"><span></span></span>Hi, I'm your store agent. I'll get your shirts listed well everywhere.</div>
+        <h2 class="q">Where do your products live?</h2>
+        <p class="lead">Pick one. You can add more sources later.</p>
+        <div class="tiles">
+          <div class="tile"><span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><b>A web page</b><small>Enter the URL of your shop or a product</small></div>
+          <div class="tile sel"><span class="icon"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><b>A folder on this computer</b><small>Choose the folder with your product photos</small></div>
+        </div>
+        <button class="btn primary" style="margin-top:8px">Choose folder…</button>
+        <span class="hint">Your files stay on your computer until you choose to import them.</span>
+      </div>
+    </div>
+  </div>
+
+  <span class="eyebrow" style="display:block;margin-top:32px">Sample screen · landing, before onboarding</span>
+  <div class="screen" style="margin-top:10px;height:560px">
+    <div class="bar"><b>Prospr</b><span></span><span>Sign in</span></div>
+    <div class="land">
+      <div class="copy">
+        <span class="eyebrow">For independent apparel sellers</span>
+        <h2 class="hero">You create what you want to sell.<br><span>We decide how to sell it.</span></h2>
+        <ul>
+          <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><div><b>Every listing checked against what sells</b>Sizes, materials, photos and search terms, tested against each marketplace's rules, with the exact fix.</div></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><div><b>One product, tailored to every marketplace</b>Etsy, eBay and Amazon each get the title, tags and category that work there.</div></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></span><div><b>Nothing goes live without you</b>The agent drafts and fixes; you approve with one click.</div></li>
+        </ul>
+        <div class="btns"><button class="btn primary">Get started</button><button class="btn quiet">See a sample shop</button></div>
+      </div>
+      <div class="preview">
+        <div class="pcard"><span class="eyebrow">Store score</span><div class="score">83<small>/100</small></div><div class="bar2"><i style="width:83%"></i></div>
+          <div class="fix" style="margin-top:14px"><span class="chip bad">Blocker</span><span class="t">Add size chart<small>T4 · 3 products</small></span><button class="btn accent" style="padding:7px 14px;font-size:13px">Fix on 3</button></div>
+          <div class="fix" style="margin-top:8px"><span class="chip warn">Major</span><span class="t">Name colours plainly<small>T5 · 5 products</small></span><button class="btn accent" style="padding:7px 14px;font-size:13px">Fix on 5</button></div>
+          <div class="plats"><span><b>23</b> ready on Etsy</span><span><b>24</b> on eBay</span><span><b>24</b> on Amazon</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

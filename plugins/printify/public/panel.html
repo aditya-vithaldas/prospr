@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create product</title>
+<style>
+  :root { --bg:#fff; --fg:#1b1d21; --muted:#6b7078; --line:#e6e8eb; --soft:#f5f6f8; --accent:#2f6fed; --ok:#1f8a4c; --warn:#b26a00; --bad:#c23b3b; --etsy:#f1641e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--fg); background:var(--bg); }
+  header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 14px 10px; }
+  header h1 { font-size:15px; margin:0 0 2px; display:flex; align-items:center; gap:8px; }
+  .mode { font-size:11px; font-weight:600; padding:2px 7px; border-radius:99px; background:#fff4e0; color:var(--warn); }
+  .mode.live { background:#e7f6ec; color:var(--ok); }
+  .sub { color:var(--muted); font-size:12px; }
+  main { padding:12px 14px 90px; }
+  textarea, input, select { width:100%; font:inherit; border:1px solid var(--line); border-radius:8px; padding:8px 10px; background:#fff; color:var(--fg); }
+  textarea { resize:vertical; min-height:62px; }
+  label { display:block; font-size:12px; color:var(--muted); margin:12px 0 4px; font-weight:600; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px 12px; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+  button.etsy { background:var(--etsy); color:#fff; border-color:var(--etsy); font-weight:600; }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:8px; align-items:center; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chip { font-size:12px; padding:4px 9px; border-radius:99px; background:var(--soft); border:1px solid var(--line); cursor:pointer; }
+  .gap { background:#f0f5ff; border:1px solid #d4e1ff; border-radius:10px; padding:10px; margin-bottom:10px; font-size:13px; }
+  .card { border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-top:12px; }
+  .hero { position:relative; background:#eef0f2; aspect-ratio:1/1; }
+  .hero img { width:100%; height:100%; display:block; }
+  .badge { position:absolute; top:10px; left:10px; font-size:11px; font-weight:700; padding:3px 8px; border-radius:99px; background:#fff; border:1px solid var(--line); text-transform:uppercase; letter-spacing:.04em; }
+  .badge.created { color:var(--accent); } .badge.published { color:var(--ok); } .badge.changed { color:var(--warn); }
+  .thumbs { display:flex; gap:6px; padding:8px; overflow-x:auto; background:var(--soft); }
+  .thumbs img { width:54px; height:54px; border-radius:6px; border:2px solid transparent; cursor:pointer; background:#fff; }
+  .thumbs img.on { border-color:var(--accent); }
+  .pad { padding:12px; }
+  .swatches { display:flex; flex-wrap:wrap; gap:7px; }
+  .sw { width:26px; height:26px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px var(--line); cursor:pointer; position:relative; }
+  .sw.on { box-shadow:0 0 0 2px var(--accent); }
+  .sizes { display:flex; flex-wrap:wrap; gap:6px; }
+  .size { padding:4px 10px; border-radius:6px; border:1px solid var(--line); cursor:pointer; font-size:12px; }
+  .size.on { background:var(--fg); color:#fff; border-color:var(--fg); }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .money { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; text-align:center; background:var(--soft); border-radius:10px; padding:10px 6px; margin-top:10px; }
+  .money b { display:block; font-size:15px; } .money span { font-size:11px; color:var(--muted); }
+  .checks { list-style:none; padding:0; margin:8px 0 0; font-size:12.5px; }
+  .checks li { padding:3px 0; display:flex; gap:6px; } .checks .ok { color:var(--ok); } .checks .no { color:var(--warn); }
+  .steps { display:flex; gap:4px; margin:4px 0 0; }
+  .step { flex:1; height:4px; border-radius:2px; background:var(--line); } .step.done { background:var(--ok); }
+  .steplabels { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); margin-top:4px; }
+  .history { font-size:12px; color:var(--muted); margin-top:6px; } .history div { padding:3px 0; border-top:1px dashed var(--line); }
+  .bar { position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid var(--line); padding:10px 14px; display:flex; gap:8px; }
+  .bar button { flex:1; }
+  .list .item { display:flex; gap:10px; align-items:center; padding:8px; border:1px solid var(--line); border-radius:10px; margin-top:8px; cursor:pointer; }
+  .list .item img { width:44px; height:44px; border-radius:6px; }
+  .list .item .t { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .err { background:#fdecec; color:var(--bad); padding:8px 10px; border-radius:8px; margin-top:10px; font-size:13px; }
+  .toast { position:fixed; bottom:70px; left:14px; right:14px; background:var(--fg); color:#fff; padding:10px 12px; border-radius:10px; font-size:13px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .toast.show { opacity:1; }
+  .spin { display:inline-block; width:12px; height:12px; border:2px solid rgba(255,255,255,.5); border-top-color:#fff; border-radius:50%; animation:s .7s linear infinite; vertical-align:-2px; margin-right:6px; }
+  @keyframes s { to { transform:rotate(360deg); } }
+  .hidden { display:none !important; }
+  a.back { color:var(--accent); text-decoration:none; font-size:12px; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Create product <span id="mode" class="mode">mock</span></h1>
+  <div class="sub">Print-on-demand via Printify, digital downloads via Etsy</div>
+</header>
+<main>
+  <section id="compose">
+    <div id="gapBox" class="gap hidden"></div>
+    <label for="prompt" style="margin-top:0">Describe the product</label>
+    <textarea id="prompt" placeholder='e.g. Black retro tee that says "Stay Weird", sunset colours, $28'></textarea>
+    <div class="chips" id="ideas"></div>
+    <div class="row" style="margin-top:10px"><button class="primary" id="go" style="flex:1">Draft product</button></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <section id="detail" class="hidden">
+    <a class="back" id="back">← All products</a>
+    <div class="card">
+      <div class="hero"><img id="hero" alt="Product mockup"><span id="badge" class="badge">Draft</span></div>
+      <div class="thumbs" id="thumbs"></div>
+      <div class="pad">
+        <div class="steps"><div class="step" id="s1"></div><div class="step" id="s2"></div><div class="step" id="s3"></div></div>
+        <div class="steplabels"><span>Drafted</span><span id="s2l">Created in Printify</span><span>Live on Etsy</span></div>
+        <div class="sub" id="typeline" style="margin-top:10px"></div>
+      </div>
+    </div>
+
+    <label>Design text</label>
+    <div class="grid2"><input id="dText" maxlength="40"><input id="dSub" placeholder="Subtext (optional)" maxlength="40"></div>
+    <div class="grid2" style="margin-top:8px"><select id="dStyle"></select><select id="dPalette"></select></div>
+
+    <div id="podFields">
+      <label>Colours</label><div class="swatches" id="colors"></div>
+      <label>Sizes</label><div class="sizes" id="sizes"></div>
+    </div>
+
+    <label for="price">Price (USD)</label>
+    <input id="price" type="number" min="1" step="0.5">
+    <div class="money" id="money"></div>
+
+    <label for="title">Etsy title</label>
+    <textarea id="title" rows="3"></textarea>
+    <label for="tags">Tags (comma separated, 13 max)</label>
+    <textarea id="tags" rows="2"></textarea>
+    <label for="desc">Description</label>
+    <textarea id="desc" rows="7"></textarea>
+
+    <label>Etsy listing checks</label>
+    <ul class="checks" id="checks"></ul>
+    <label>Activity</label>
+    <div class="history" id="history"></div>
+    <div id="error" class="err hidden"></div>
+  </section>
+</main>
+<div class="bar hidden" id="bar">
+  <button id="save">Save</button>
+  <button class="primary" id="create">Create in Printify</button>
+  <button class="etsy" id="publish">Publish to Etsy</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const API = '/api/plugins/printify';
+const $ = (id) => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+let cfg, draft, activeColor, dirty = false, designPending = false;
+
+const IDEAS = [
+  'Black retro tee that says "Stay Weird", sunset colours, $28',
+  'Vintage badge hoodie "Trail Club" forest colours in navy and heather grey',
+  'Minimal white tee "less but better" $24',
+  'Printable wall art "Good Things Take Time" boho earth tones',
+  'SVG cut file "Coffee First" for Cricut',
+];
+
+async function api(path, opts = {}) {
+  const res = await fetch(API + path, { headers: { 'Content-Type': 'application/json' }, ...opts, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600); }
+function tellHost(type, data) { try { parent.postMessage({ source: 'printify', type, data }, '*'); } catch {} }
+function showError(e) { $('error').textContent = e ? e.message || e : ''; $('error').classList.toggle('hidden', !e); }
+async function busy(btn, label, fn) {
+  const old = btn.innerHTML; btn.disabled = true; btn.innerHTML = `<span class="spin"></span>${label}`;
+  try { showError(null); return await fn(); } catch (e) { showError(e); } finally { btn.disabled = false; btn.innerHTML = old; render(); }
+}
+
+async function init() {
+  cfg = await api('/config');
+  const live = cfg.mode.printify === 'live';
+  $('mode').textContent = live ? 'live' : 'mock data';
+  $('mode').classList.toggle('live', live);
+  $('mode').title = live ? 'Calls the real Printify API' : 'Nothing is sent to Printify or Etsy';
+  $('ideas').innerHTML = IDEAS.map((i) => `<span class="chip">${i.replace(/</g, '&lt;')}</span>`).join('');
+  [...$('ideas').children].forEach((c, i) => c.onclick = () => { $('prompt').value = IDEAS[i]; $('prompt').focus(); });
+  $('dStyle').innerHTML = cfg.styles.map((s) => `<option value="${s}">${s.replace('-', ' ')}</option>`).join('');
+  $('dPalette').innerHTML = Object.keys(cfg.palettes).map((p) => `<option value="${p}">${p} palette</option>`).join('');
+
+  if (qs.get('gapId')) await showGap(qs.get('gapId'));
+  if (qs.get('draftId')) return open(qs.get('draftId'));
+  if (qs.get('productId')) { const d = await api('/by-product/' + encodeURIComponent(qs.get('productId'))); if (d) return open(d._id); }
+  if (qs.get('prompt')) { $('prompt').value = qs.get('prompt'); return draftIt(); }
+  loadList();
+}
+
+async function showGap(gapId) {
+  try {
+    const gaps = await fetch('/api/gaps').then((r) => r.json());
+    const g = (Array.isArray(gaps) ? gaps : gaps.gaps || []).find((x) => x.id === gapId);
+    if (!g) return;
+    $('gapBox').innerHTML = `<b>Gap on ${g.platform}:</b> "${g.query}" ${g.monthlySearches ? `· ~${g.monthlySearches.toLocaleString()} searches/mo` : ''} ${g.results != null ? `· ${g.results} results` : ''}<div class="sub">${g.recommendation || ''}</div>`;
+    $('gapBox').classList.remove('hidden');
+    $('gapBox').dataset.gapId = gapId;
+    if (!$('prompt').value) $('prompt').value = g.recommendation || g.query;
+  } catch {}
+}
+
+async function loadList() {
+  const items = await api('/drafts');
+  $('list').innerHTML = items.length ? '<label>Your products</label>' + items.map((d) => `
+    <div class="item" data-id="${d._id}"><img src="${API}/${d.mockups[0].url}" alt="">
+      <div style="min-width:0;flex:1"><div class="t">${d.title.replace(/</g, '&lt;')}</div>
+      <div class="sub">${d.typeInfo.label} · $${d.price} · ${statusLabel(d)}</div></div></div>`).join('') : '';
+  [...$('list').querySelectorAll('.item')].forEach((el) => el.onclick = () => open(el.dataset.id));
+}
+
+function statusLabel(d) { return { draft: 'Draft', created: d.kind === 'digital' ? 'Etsy draft' : 'In Printify', published: 'Live on Etsy', changed: 'Unpublished edits' }[d.status]; }
+
+async function draftIt() {
+  const prompt = $('prompt').value.trim();
+  const gapId = $('gapBox').dataset.gapId;
+  if (!prompt && !gapId) return $('prompt').focus();
+  await busy($('go'), 'Drafting…', async () => {
+    draft = await api('/drafts', { method: 'POST', body: { prompt, gapId } });
+    activeColor = draft.mockups[0].color;
+    show('detail'); tellHost('draft.created', { id: draft._id, productId: draft.productId });
+  });
+}
+
+async function open(id) { draft = await api('/drafts/' + id); activeColor = draft.mockups[0].color; dirty = false; show('detail'); render(); }
+function show(which) {
+  $('compose').classList.toggle('hidden', which !== 'compose');
+  $('detail').classList.toggle('hidden', which !== 'detail');
+  $('bar').classList.toggle('hidden', which !== 'detail');
+  if (which === 'compose') loadList();
+  window.scrollTo(0, 0);
+}
+
+function render() {
+  if (!draft) return;
+  const d = draft, pod = d.kind === 'pod';
+  const m = d.mockups.find((x) => x.color === activeColor) || d.mockups[0];
+  $('hero').src = `${API}/${m.url}`;
+  $('badge').textContent = statusLabel(d); $('badge').className = 'badge ' + d.status;
+  $('thumbs').innerHTML = d.mockups.map((x) => `<img src="${API}/${x.url}" data-c="${x.color}" class="${x.color === m.color ? 'on' : ''}" title="${x.color}">`).join('');
+  [...$('thumbs').children].forEach((im) => im.onclick = () => { activeColor = im.dataset.c; render(); });
+  $('thumbs').classList.toggle('hidden', d.mockups.length < 2);
+  const st = d.status;
+  $('s1').className = 'step done';
+  $('s2').className = 'step' + (st !== 'draft' ? ' done' : '');
+  $('s3').className = 'step' + (st === 'published' ? ' done' : '');
+  $('s2l').textContent = pod ? 'Created in Printify' : 'Etsy draft';
+  $('typeline').innerHTML = pod
+    ? `${d.typeInfo.blueprint.brand} · ${d.typeInfo.provider.title} (${d.typeInfo.provider.location})${d.printify ? ` · Printify #${d.printify.productId.slice(0, 8)}${d.printify.mock ? ' (mock)' : ''}` : ''}${d.etsy?.listingId ? ` · Etsy #${d.etsy.listingId}${d.etsy.mock ? ' (mock)' : ''}` : ''}${d.etsy?.url ? ` · <a href="${d.etsy.url}" target="_blank">view</a>` : ''}`
+    : `Digital download · ${d.digital.files.join(', ')}${d.etsy?.listingId ? ` · Etsy #${d.etsy.listingId}${d.etsy.mock ? ' (mock)' : ''}` : ''}`;
+
+  if (!designPending) { $('dText').value = d.design.text; $('dSub').value = d.design.subtext; $('dStyle').value = d.design.style; $('dPalette').value = d.design.palette; }
+  if (!dirty) {
+    $('price').value = d.price; $('title').value = d.title; $('tags').value = d.tags.join(', '); $('desc').value = d.description;
+  }
+  $('podFields').classList.toggle('hidden', !pod);
+  if (pod) {
+    const t = cfg.types.find((x) => x.id === d.type);
+    $('colors').innerHTML = t.colors.map((c) => `<span class="sw ${d.colors.includes(c) ? 'on' : ''}" style="background:${cfg.colors[c]}" title="${c}" data-c="${c}"></span>`).join('');
+    [...$('colors').children].forEach((el) => el.onclick = () => toggle('colors', el.dataset.c));
+    $('sizes').innerHTML = t.sizes.map((s) => `<span class="size ${d.sizes.includes(s) ? 'on' : ''}" data-s="${s}">${s}</span>`).join('');
+    [...$('sizes').children].forEach((el) => el.onclick = () => toggle('sizes', el.dataset.s));
+  }
+  const e = d.economics, same = e.low.profit === e.high.profit;
+  $('money').innerHTML = `<div><b>$${d.price}</b><span>price</span></div>
+    <div><b>$${same ? e.low.cost : `${e.low.cost}–${e.high.cost}`}</b><span>${pod ? 'Printify cost' : 'cost'}</span></div>
+    <div><b>$${e.low.fees}</b><span>Etsy fees</span></div>
+    <div><b style="color:${e.high.profit > 0 ? 'var(--ok)' : 'var(--bad)'}">$${same ? e.low.profit : `${e.high.profit}–${e.low.profit}`}</b><span>profit · ${e.high.margin}%</span></div>`;
+  $('checks').innerHTML = d.etsyChecks.map((c) => `<li><span class="${c.ok ? 'ok' : 'no'}">${c.ok ? '✓' : '!'}</span><span>${c.label}${c.ok ? '' : ` <span class="sub">· ${c.hint}</span>`}</span></li>`).join('');
+  $('history').innerHTML = [...(d.history || [])].reverse().map((h) => `<div><b>${h.action}</b> · ${new Date(h.at).toLocaleTimeString()}<br>${(h.detail || '').replace(/</g, '&lt;')}</div>`).join('');
+
+  $('save').disabled = !dirty;
+  $('create').classList.toggle('hidden', st !== 'draft');
+  $('create').textContent = pod ? 'Create in Printify' : 'Create Etsy draft';
+  $('publish').classList.toggle('hidden', st === 'draft');
+  $('publish').textContent = st === 'published' ? 'Live on Etsy ✓' : st === 'changed' ? 'Update on Etsy' : 'Publish to Etsy';
+  $('publish').disabled = st === 'published' && !dirty;
+}
+
+function toggle(key, val) {
+  const arr = draft[key].includes(val) ? draft[key].filter((x) => x !== val) : [...draft[key], val];
+  if (!arr.length) return toast('Keep at least one');
+  draft[key] = arr; save({ [key]: arr });
+}
+function collect() {
+  return {
+    title: $('title').value, description: $('desc').value, price: Number($('price').value),
+    tags: $('tags').value.split(',').map((t) => t.trim()).filter(Boolean),
+    design: { text: $('dText').value, subtext: $('dSub').value, style: $('dStyle').value, palette: $('dPalette').value },
+  };
+}
+async function save(patch) {
+  draft = await api('/drafts/' + draft._id, { method: 'PATCH', body: patch || collect() });
+  dirty = false; render(); tellHost('draft.updated', { id: draft._id, productId: draft.productId });
+}
+let designTimer;
+['dText', 'dSub', 'dStyle', 'dPalette'].forEach((id) => $(id).addEventListener('input', () => { designPending = true; clearTimeout(designTimer); designTimer = setTimeout(async () => { await save({ design: collect().design }); designPending = false; render(); }, 450); }));
+['title', 'tags', 'desc', 'price'].forEach((id) => $(id).addEventListener('input', () => { dirty = true; $('save').disabled = false; if (draft.status === 'published') { $('publish').disabled = false; $('publish').textContent = 'Update on Etsy'; } }));
+
+$('go').onclick = draftIt;
+$('prompt').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) draftIt(); });
+$('back').onclick = () => { draft = null; show('compose'); };
+$('save').onclick = () => busy($('save'), 'Saving…', () => save());
+$('create').onclick = () => busy($('create'), 'Creating…', async () => {
+  if (dirty) await save();
+  draft = await api(`/drafts/${draft._id}/create`, { method: 'POST' });
+  toast(draft.kind === 'pod' ? `Created in Printify${draft.printify.mock ? ' (mock)' : ''}` : 'Etsy draft listing created');
+  tellHost('draft.created_remote', { id: draft._id });
+});
+$('publish').onclick = () => busy($('publish'), draft.status === 'changed' || dirty ? 'Updating…' : 'Publishing…', async () => {
+  if (dirty) await save();
+  const label = draft.status === 'changed' ? 'Update' : 'Publish';
+  if (!confirm(`${label} "${draft.title.slice(0, 60)}…" on Etsy at $${draft.price}?${cfg.mode.printify === 'mock' ? '\n\n(Mock mode: nothing is sent.)' : ''}`)) return;
+  draft = await api(`/drafts/${draft._id}/publish`, { method: 'POST' });
+  toast(`${label === 'Update' ? 'Updated' : 'Published'} on Etsy${draft.etsy?.mock ? ' (mock)' : ''}`);
+  tellHost('draft.published', { id: draft._id, productId: draft.productId, etsy: draft.etsy });
+});
+window.addEventListener('message', (e) => {
+  const m = e.data || {};
+  if (m.target !== 'printify') return;
+  if (m.type === 'open' && m.draftId) open(m.draftId);
+  if (m.type === 'prompt' && m.prompt) { show('compose'); $('prompt').value = m.prompt; draftIt(); }
+});
+init().catch(showError);
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+node_modules/
+.env
+data/db.json
+.DS_Store
+data/uploads/
+.env.*
+!.env.example
+node_modules/
+data/
+uploads/
+*.orig
+*.log
+*credentials*.env
+*.pem
+*.key
+backup-*/

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prospr · Your online sales manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="nav" aria-label="Main">
+    <div class="brand">Prospr</div>
+    <a href="#onboard" data-nav="onboard">Add products</a>
+    <a href="#catalog" data-nav="catalog">Catalog <span class="count" id="nav-cat"></span></a>
+    <a href="#platforms" data-nav="platforms">Platforms</a>
+    <a href="#orders" data-nav="orders">Orders <span class="count warn" id="nav-ord"></span></a>
+    <a href="#principles" data-nav="principles">Principles</a>
+    <a href="#mcp" data-nav="mcp">MCP</a>
+    <div id="nav-plugins"></div>
+    <div class="nav-foot" id="nav-foot"></div>
+  </nav>
+  <main class="work" id="work" tabindex="-1"></main>
+  <aside class="rail" aria-label="Agent" id="rail">
+    <div id="rail-agent">
+      <h2>Agent</h2>
+      <div id="rail-approvals"></div>
+      <ol class="activity" id="activity"></ol>
+      <div class="chat" id="chat"></div>
+      <form class="ask" id="ask">
+        <label for="ask-input">Ask the agent</label>
+        <div class="row"><input id="ask-input" placeholder="e.g. fix everything that needs no input" autocomplete="off"><button class="btn primary" type="submit">Send</button></div>
+      </form>
+    </div>
+    <div id="rail-panel" hidden>
+      <div class="row between"><h2 id="panel-title"></h2><button class="btn ghost" id="panel-close" aria-label="Close panel">Close</button></div>
+      <iframe id="panel-frame" title="Plugin panel"></iframe>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

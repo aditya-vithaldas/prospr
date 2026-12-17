@@ -1,0 +1,19 @@
+{
+  "name": "storemanager-plugin-printify",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Printify print-on-demand + Etsy digital product creation plugin for the Lightweight Store Manager",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env dev.js"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  }
+}

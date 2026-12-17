@@ -1,0 +1,2261 @@
+[
+  {
+    "id": "tee-01",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "unisex",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "material": "100% combed ring-spun cotton",
+    "weight": "4.2 oz",
+    "fit": "Unisex regular fit",
+    "care": "Machine wash cold inside out, tumble dry low, do not iron on print",
+    "printMethod": "screen print",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": true,
+    "stock": 40,
+    "cost": 9.5,
+    "title": "Mountain Sunrise Graphic T-Shirt, Unisex Hiking Tee, Soft Cotton Outdoor Shirt",
+    "description": "A soft, breathable tee printed with a retro mountain sunrise in warm orange and teal. Screen printed by hand in small batches, so the ink stays crisp wash after wash.",
+    "colors": [
+      "White"
+    ],
+    "price": 28,
+    "tags": [
+      "graphic tee",
+      "unisex t-shirt",
+      "cotton tshirt",
+      "gift for him",
+      "gift for her",
+      "casual wear",
+      "hiking shirt",
+      "mountain tee",
+      "outdoor gift",
+      "nature lover",
+      "camping shirt",
+      "adventure tee",
+      "retro sunset"
+    ],
+    "imagePrompt": "a white crew-neck t-shirt with a retro mountain sunrise graphic in orange and teal, laid flat",
+    "plantedFlaws": [],
+    "images": [
+      "images/tee-01.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "S",
+          "chest": 18,
+          "length": 27
+        },
+        {
+          "size": "M",
+          "chest": 20,
+          "length": 28
+        },
+        {
+          "size": "L",
+          "chest": 22,
+          "length": 29
+        },
+        {
+          "size": "XL",
+          "chest": 24,
+          "length": 30
+        },
+        {
+          "size": "2XL",
+          "chest": 26,
+          "length": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "tee-02",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "unisex",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "material": "100% combed ring-spun cotton",
+    "weight": "6.1 oz",
+    "fit": "Unisex regular fit",
+    "care": "Machine wash cold inside out, tumble dry low, do not iron on print",
+    "printMethod": "screen print",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": false,
+    "stock": 40,
+    "cost": 9.5,
+    "title": "Minimalist Black Essential T-Shirt, Unisex Heavyweight Crew Neck Tee",
+    "description": "Our everyday heavyweight tee. A clean, structured crew neck that holds its shape, with a slightly boxy cut.",
+    "colors": [
+      "Black"
+    ],
+    "price": 24,
+    "tags": [
+      "black tshirt",
+      "blank tee",
+      "heavyweight tee",
+      "basic tshirt",
+      "plain t-shirt",
+      "crew neck",
+      "unisex shirt",
+      "everyday tee",
+      "minimalist",
+      "boxy tee",
+      "wardrobe basic",
+      "gift for him",
+      "layering tee"
+    ],
+    "imagePrompt": "a plain black heavyweight crew-neck t-shirt, no print, laid flat",
+    "plantedFlaws": [],
+    "images": [
+      "images/tee-02.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "S",
+          "chest": 18,
+          "length": 27
+        },
+        {
+          "size": "M",
+          "chest": 20,
+          "length": 28
+        },
+        {
+          "size": "L",
+          "chest": 22,
+          "length": 29
+        },
+        {
+          "size": "XL",
+          "chest": 24,
+          "length": 30
+        },
+        {
+          "size": "2XL",
+          "chest": 26,
+          "length": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "tee-03",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "unisex",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "material": "100% combed ring-spun cotton",
+    "weight": "4.2 oz",
+    "fit": "Unisex regular fit",
+    "care": "Machine wash cold inside out, tumble dry low, do not iron on print",
+    "printMethod": "screen print",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": true,
+    "stock": 40,
+    "cost": 9.5,
+    "title": "\ud83d\udd25\ud83d\udd25 BEST SHIRT EVER!!! SUPER SOFT \ud83d\udd25\ud83d\udd25",
+    "description": "best shirt. buy now!!",
+    "colors": [
+      "Red"
+    ],
+    "price": 22,
+    "tags": [
+      "graphic tee",
+      "unisex t-shirt",
+      "cotton tshirt",
+      "gift for him",
+      "gift for her",
+      "casual wear",
+      "streetwear",
+      "summer shirt",
+      "soft tee",
+      "crew neck",
+      "everyday tee",
+      "minimalist tee",
+      "printed shirt"
+    ],
+    "imagePrompt": "a bright red t-shirt with a bold white flame graphic on the chest",
+    "plantedFlaws": [
+      "emoji and all caps in title",
+      "title missing 'T-Shirt' and any searchable keywords",
+      "thin description"
+    ],
+    "images": [
+      "images/tee-03.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "S",
+          "chest": 18,
+          "length": 27
+        },
+        {
+          "size": "M",
+          "chest": 20,
+          "length": 28
+        },
+        {
+          "size": "L",
+          "chest": 22,
+          "length": 29
+        },
+        {
+          "size": "XL",
+          "chest": 24,
+          "length": 30
+        },
+        {
+          "size": "2XL",
+          "chest": 26,
+          "length": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "tee-04",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "unisex",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "fit": "Unisex regular fit",
+    "care": "Machine wash cold inside out, tumble dry low, do not iron on print",
+    "printMethod": "screen print",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": true,
+    "stock": 40,
+    "cost": 9.5,
+    "title": "Coffee First Funny Graphic T-Shirt, Coffee Lover Gift Tee",
+    "description": "For anyone who can't talk before the first cup. Hand-lettered 'Coffee First' design on a soft heather tee.",
+    "colors": [
+      "Heather Grey"
+    ],
+    "price": 26,
+    "tags": [
+      "graphic tee",
+      "unisex t-shirt",
+      "cotton tshirt",
+      "gift for him",
+      "gift for her",
+      "coffee shirt",
+      "coffee lover",
+      "funny tee",
+      "barista gift",
+      "morning person",
+      "caffeine tee",
+      "mom gift",
+      "dad gift"
+    ],
+    "imagePrompt": "a heather grey t-shirt with hand-lettered 'COFFEE FIRST' text and a small coffee cup illustration",
+    "plantedFlaws": [
+      "material missing",
+      "weight missing"
+    ],
+    "images": [
+      "images/tee-04.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "S",
+          "chest": 18,
+          "length": 27
+        },
+        {
+          "size": "M",
+          "chest": 20,
+          "length": 28
+        },
+        {
+          "size": "L",
+          "chest": 22,
+          "length": 29
+        },
+        {
+          "size": "XL",
+          "chest": 24,
+          "length": 30
+        },
+        {
+          "size": "2XL",
+          "chest": 26,
+          "length": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "tee-05",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "unisex",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "material": "100% combed ring-spun cotton",
+    "weight": "4.2 oz",
+    "fit": "Unisex regular fit",
+    "care": "Machine wash cold inside out, tumble dry low, do not iron on print",
+    "printMethod": "screen print",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": true,
+    "stock": 40,
+    "cost": 9.5,
+    "title": "Vintage Wave Surf T-Shirt, Beach Graphic Tee",
+    "description": "A faded Japanese-style wave print on a garment-dyed tee with a lived-in feel.",
+    "colors": [
+      "Midnight Ocean Dream"
+    ],
+    "price": 30,
+    "tags": [
+      "graphic tee",
+      "unisex t-shirt",
+      "cotton tshirt",
+      "gift for him",
+      "gift for her",
+      "casual wear",
+      "surf shirt",
+      "beach tee",
+      "wave print",
+      "ocean lover",
+      "japanese wave",
+      "vacation shirt",
+      "summer gift"
+    ],
+    "imagePrompt": "a navy blue t-shirt with a faded japanese-style great wave print",
+    "plantedFlaws": [
+      "no size chart",
+      "fancy colour name instead of plain colour (navy)"
+    ],
+    "images": [
+      "images/tee-05.jpg"
+    ]
+  },
+  {
+    "id": "tee-06",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "kids",
+    "sizes": [
+      "2T",
+      "3T",
+      "4T",
+      "5T"
+    ],
+    "material": "100% combed ring-spun cotton",
+    "weight": "4.2 oz",
+    "fit": "Unisex regular fit",
+    "printMethod": "DTG",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": true,
+    "stock": 40,
+    "cost": 9.5,
+    "title": "Cute Cat Astronaut T-Shirt, Space Cat Kids Tee",
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "2T",
+          "chest": 12,
+          "length": 15
+        },
+        {
+          "size": "3T",
+          "chest": 13,
+          "length": 16
+        },
+        {
+          "size": "4T",
+          "chest": 14,
+          "length": 17
+        },
+        {
+          "size": "5T",
+          "chest": 15,
+          "length": 18
+        }
+      ]
+    },
+    "description": "A cartoon cat floating in space in a tiny astronaut suit. Kid-safe water-based inks, tagless collar.",
+    "colors": [
+      "Light Blue"
+    ],
+    "price": 20,
+    "tags": [
+      "cat tee",
+      "kids shirt",
+      "space",
+      "cute"
+    ],
+    "imagePrompt": "a light blue toddler t-shirt with a cute cartoon cat in an astronaut suit floating among stars",
+    "plantedFlaws": [
+      "care instructions missing",
+      "only 4 tags (needs 13)"
+    ],
+    "images": [
+      "images/tee-06.jpg"
+    ]
+  },
+  {
+    "id": "tee-07",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "unisex",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "material": "100% combed ring-spun cotton",
+    "weight": "4.2 oz",
+    "fit": "Unisex regular fit",
+    "care": "Machine wash cold inside out, tumble dry low, do not iron on print",
+    "printMethod": "screen print",
+    "madeBy": "me",
+    "licensed": false,
+    "graphic": true,
+    "stock": 40,
+    "cost": 9.5,
+    "title": "Mickey Mouse Classic Retro T-Shirt, Vintage Cartoon Tee",
+    "description": "Classic cartoon mouse in retro style.",
+    "colors": [
+      "White"
+    ],
+    "price": 25,
+    "tags": [
+      "graphic tee",
+      "unisex t-shirt",
+      "cotton tshirt",
+      "gift for him",
+      "gift for her",
+      "casual wear",
+      "streetwear",
+      "cartoon tee",
+      "retro cartoon",
+      "vintage tee",
+      "90s shirt",
+      "throwback tee"
+    ],
+    "imagePrompt": "a white t-shirt with a generic retro 1930s rubber-hose style cartoon character graphic, original design",
+    "plantedFlaws": [
+      "unlicensed artwork: uses a trademarked character name (licensed=false)",
+      "only 12 tags"
+    ],
+    "images": [
+      "images/tee-07.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "S",
+          "chest": 18,
+          "length": 27
+        },
+        {
+          "size": "M",
+          "chest": 20,
+          "length": 28
+        },
+        {
+          "size": "L",
+          "chest": 22,
+          "length": 29
+        },
+        {
+          "size": "XL",
+          "chest": 24,
+          "length": 30
+        },
+        {
+          "size": "2XL",
+          "chest": 26,
+          "length": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "tee-08",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "womens",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "material": "50% polyester, 25% cotton, 25% rayon tri-blend",
+    "weight": "4.2 oz",
+    "fit": "Women's relaxed fit",
+    "care": "Machine wash cold inside out, tumble dry low, do not iron on print",
+    "printMethod": "screen print",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": true,
+    "stock": 40,
+    "cost": 11.5,
+    "title": "Wildflower Botanical T-Shirt, Floral Graphic Tee for Women",
+    "description": "Hand-drawn wildflowers in sage and blush. Printed on an ultra-soft tri-blend tee.",
+    "colors": [
+      "Cream"
+    ],
+    "price": 12,
+    "tags": [
+      "graphic tee",
+      "unisex t-shirt",
+      "cotton tshirt",
+      "gift for him",
+      "gift for her",
+      "floral tee",
+      "wildflower shirt",
+      "botanical tee",
+      "cottagecore",
+      "garden lover",
+      "plant lady",
+      "boho shirt",
+      "women's tee"
+    ],
+    "imagePrompt": "a cream women's t-shirt with a hand-drawn wildflower bouquet in sage green and blush pink",
+    "plantedFlaws": [
+      "price below cost after marketplace fees (price 12, cost 11.50)"
+    ],
+    "images": [
+      "images/tee-08.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "S",
+          "chest": 18,
+          "length": 27
+        },
+        {
+          "size": "M",
+          "chest": 20,
+          "length": 28
+        },
+        {
+          "size": "L",
+          "chest": 22,
+          "length": 29
+        },
+        {
+          "size": "XL",
+          "chest": 24,
+          "length": 30
+        },
+        {
+          "size": "2XL",
+          "chest": 26,
+          "length": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "tee-09",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "unisex",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "material": "100% combed ring-spun cotton",
+    "weight": "4.2 oz",
+    "care": "Machine wash cold inside out, tumble dry low, do not iron on print",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": true,
+    "stock": 40,
+    "cost": 9.5,
+    "title": "Shirt",
+    "description": "Shirt with print.",
+    "colors": [
+      "Green"
+    ],
+    "price": 24,
+    "tags": [
+      "shirt",
+      "tee",
+      "green"
+    ],
+    "imagePrompt": "a forest green t-shirt with a small white pine tree graphic on the left chest",
+    "plantedFlaws": [
+      "one-word title with no keywords",
+      "thin description",
+      "fit missing",
+      "print method missing",
+      "only 3 tags"
+    ],
+    "images": [
+      "images/tee-09.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "S",
+          "chest": 18,
+          "length": 27
+        },
+        {
+          "size": "M",
+          "chest": 20,
+          "length": 28
+        },
+        {
+          "size": "L",
+          "chest": 22,
+          "length": 29
+        },
+        {
+          "size": "XL",
+          "chest": 24,
+          "length": 30
+        },
+        {
+          "size": "2XL",
+          "chest": 26,
+          "length": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "tee-10",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "unisex",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "material": "100% combed ring-spun cotton",
+    "weight": "4.2 oz",
+    "fit": "Unisex regular fit",
+    "care": "Machine wash cold inside out, tumble dry low, do not iron on print",
+    "printMethod": "DTF",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": true,
+    "stock": 40,
+    "cost": 9.5,
+    "title": "Retro Gaming Controller T-Shirt, Gamer Gift Tee",
+    "description": "Pixel-art game controller in neon colours. Bright full-colour DTF print.",
+    "colors": [
+      "Black"
+    ],
+    "price": 27,
+    "tags": [
+      "graphic tee",
+      "unisex t-shirt",
+      "cotton tshirt",
+      "gift for him",
+      "gift for her",
+      "casual wear",
+      "gamer shirt",
+      "video game tee",
+      "retro gaming",
+      "pixel art shirt",
+      "geek gift",
+      "nerd tee",
+      "arcade shirt for gamers and collectors"
+    ],
+    "imagePrompt": "a black t-shirt with a neon pixel-art retro game controller graphic",
+    "plantedFlaws": [
+      "a tag over 20 characters"
+    ],
+    "images": [
+      "images/tee-10.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "S",
+          "chest": 18,
+          "length": 27
+        },
+        {
+          "size": "M",
+          "chest": 20,
+          "length": 28
+        },
+        {
+          "size": "L",
+          "chest": 22,
+          "length": 29
+        },
+        {
+          "size": "XL",
+          "chest": 24,
+          "length": 30
+        },
+        {
+          "size": "2XL",
+          "chest": 26,
+          "length": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "tee-11",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "womens",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "material": "100% combed ring-spun cotton",
+    "weight": "4.2 oz",
+    "fit": "Unisex regular fit",
+    "care": "Machine wash cold inside out, tumble dry low, do not iron on print",
+    "printMethod": "embroidery",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": true,
+    "stock": 40,
+    "cost": 9.5,
+    "title": "Dog Mom Embroidered T-Shirt, Paw Print Tee",
+    "description": "Subtle 'dog mom' script and paw embroidered on the chest. A small, classy gift for dog lovers.",
+    "colors": [
+      "Dusty Pink"
+    ],
+    "price": 32,
+    "tags": [
+      "graphic tee",
+      "unisex t-shirt",
+      "cotton tshirt",
+      "gift for him",
+      "gift for her",
+      "dog mom",
+      "dog lover gift",
+      "paw print",
+      "embroidered tee",
+      "pet mom",
+      "dog mama",
+      "puppy shirt",
+      "mothers day"
+    ],
+    "imagePrompt": "a dusty pink t-shirt with a small embroidered 'dog mom' script and paw print on the left chest",
+    "plantedFlaws": [],
+    "images": [
+      "images/tee-11.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "S",
+          "chest": 18,
+          "length": 27
+        },
+        {
+          "size": "M",
+          "chest": 20,
+          "length": 28
+        },
+        {
+          "size": "L",
+          "chest": 22,
+          "length": 29
+        },
+        {
+          "size": "XL",
+          "chest": 24,
+          "length": 30
+        },
+        {
+          "size": "2XL",
+          "chest": 26,
+          "length": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "tee-12",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "unisex",
+    "material": "100% combed ring-spun cotton",
+    "weight": "4.2 oz",
+    "fit": "Unisex regular fit",
+    "care": "Machine wash cold inside out, tumble dry low, do not iron on print",
+    "printMethod": "screen print",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": true,
+    "stock": 40,
+    "cost": 9.5,
+    "title": "Abstract Line Art Face T-Shirt, Minimalist Art Tee",
+    "description": "Single-line drawing of a face, printed in black on white.",
+    "colors": [
+      "White"
+    ],
+    "price": 26,
+    "tags": [
+      "graphic tee",
+      "unisex t-shirt",
+      "cotton tshirt",
+      "gift for him",
+      "gift for her",
+      "casual wear",
+      "line art",
+      "abstract face",
+      "minimalist art",
+      "art tee",
+      "modern art shirt",
+      "one line drawing",
+      "aesthetic tee"
+    ],
+    "imagePrompt": "a white t-shirt with a minimalist single continuous line drawing of a face in black",
+    "plantedFlaws": [
+      "sizes missing",
+      "no size chart"
+    ],
+    "images": [
+      "images/tee-12.jpg"
+    ]
+  },
+  {
+    "id": "tee-13",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "unisex",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "material": "100% combed ring-spun cotton",
+    "weight": "4.2 oz",
+    "fit": "Unisex regular fit",
+    "care": "Machine wash cold inside out, tumble dry low, do not iron on print",
+    "printMethod": "screen print",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": true,
+    "stock": 40,
+    "cost": 9.5,
+    "title": "Taco Tuesday Funny T-Shirt, Mexican Food Lover Tee",
+    "description": "Because every day could be Taco Tuesday. Bright cartoon taco print.",
+    "colors": [
+      "Sunshine Lemon Zest"
+    ],
+    "price": 23,
+    "tags": [
+      "graphic tee",
+      "unisex t-shirt",
+      "cotton tshirt",
+      "gift for him",
+      "gift for her",
+      "casual wear",
+      "taco shirt",
+      "funny food tee",
+      "taco lover",
+      "foodie gift",
+      "mexican food",
+      "taco tuesday",
+      "party shirt"
+    ],
+    "imagePrompt": "a bright yellow t-shirt with a smiling cartoon taco and the words 'TACO TUESDAY'",
+    "plantedFlaws": [
+      "fancy colour name instead of plain colour (yellow)"
+    ],
+    "images": [
+      "images/tee-13.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "S",
+          "chest": 18,
+          "length": 27
+        },
+        {
+          "size": "M",
+          "chest": 20,
+          "length": 28
+        },
+        {
+          "size": "L",
+          "chest": 22,
+          "length": 29
+        },
+        {
+          "size": "XL",
+          "chest": 24,
+          "length": 30
+        },
+        {
+          "size": "2XL",
+          "chest": 26,
+          "length": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "tee-14",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "unisex",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "material": "100% combed ring-spun cotton",
+    "fit": "Unisex regular fit",
+    "printMethod": "screen print",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": true,
+    "stock": 40,
+    "cost": 9.5,
+    "title": "Bitcoin to the Moon Crypto T-Shirt",
+    "description": "Rocket to the moon design for crypto fans.",
+    "colors": [
+      "Black"
+    ],
+    "price": 25,
+    "tags": [
+      "crypto",
+      "bitcoin",
+      "moon",
+      "rocket",
+      "hodl"
+    ],
+    "imagePrompt": "a black t-shirt with a cartoon rocket flying to the moon with a gold coin graphic",
+    "plantedFlaws": [
+      "weight missing",
+      "care missing",
+      "only 5 tags"
+    ],
+    "images": [
+      "images/tee-14.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "S",
+          "chest": 18,
+          "length": 27
+        },
+        {
+          "size": "M",
+          "chest": 20,
+          "length": 28
+        },
+        {
+          "size": "L",
+          "chest": 22,
+          "length": 29
+        },
+        {
+          "size": "XL",
+          "chest": 24,
+          "length": 30
+        },
+        {
+          "size": "2XL",
+          "chest": 26,
+          "length": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "tee-15",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "unisex",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "material": "100% combed ring-spun cotton",
+    "weight": "4.2 oz",
+    "fit": "Unisex regular fit",
+    "care": "Machine wash cold inside out, tumble dry low, do not iron on print",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": false,
+    "stock": 40,
+    "cost": 9.5,
+    "title": "Hand Painted Tie Dye T-Shirt, Spiral Rainbow Tee",
+    "description": "Every shirt is tie-dyed by hand, so no two are exactly alike. Reactive dyes that won't fade.",
+    "colors": [
+      "Multicolor"
+    ],
+    "price": 34,
+    "tags": [
+      "graphic tee",
+      "unisex t-shirt",
+      "cotton tshirt",
+      "gift for him",
+      "gift for her",
+      "casual wear",
+      "tie dye",
+      "rainbow shirt",
+      "spiral tie dye",
+      "hippie tee",
+      "festival shirt",
+      "hand dyed",
+      "pride shirt"
+    ],
+    "imagePrompt": "a hand-dyed rainbow spiral tie-dye t-shirt laid flat",
+    "plantedFlaws": [],
+    "images": [
+      "images/tee-15.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "S",
+          "chest": 18,
+          "length": 27
+        },
+        {
+          "size": "M",
+          "chest": 20,
+          "length": 28
+        },
+        {
+          "size": "L",
+          "chest": 22,
+          "length": 29
+        },
+        {
+          "size": "XL",
+          "chest": 24,
+          "length": 30
+        },
+        {
+          "size": "2XL",
+          "chest": 26,
+          "length": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "tee-16",
+    "productType": "jeans",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "unisex",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "material": "100% polyester moisture-wicking",
+    "weight": "4.2 oz",
+    "fit": "Unisex regular fit",
+    "care": "Machine wash cold inside out, tumble dry low, do not iron on print",
+    "printMethod": "screen print",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": true,
+    "stock": 40,
+    "cost": 9.5,
+    "title": "Running Club Athletic Tee",
+    "description": "Lightweight performance tee with a vintage 'Running Club' print. Dries fast.",
+    "colors": [
+      "Royal Blue"
+    ],
+    "price": 29,
+    "tags": [
+      "graphic tee",
+      "unisex t-shirt",
+      "cotton tshirt",
+      "gift for him",
+      "gift for her",
+      "casual wear",
+      "running shirt",
+      "athletic tee",
+      "gym shirt",
+      "marathon gift",
+      "runner gift",
+      "workout tee",
+      "sports shirt"
+    ],
+    "imagePrompt": "a royal blue athletic performance t-shirt with a vintage 'RUNNING CLUB' varsity print",
+    "plantedFlaws": [
+      "wrong category: productType is 'jeans' for a t-shirt",
+      "title missing 'T-Shirt'"
+    ],
+    "images": [
+      "images/tee-16.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "S",
+          "chest": 18,
+          "length": 27
+        },
+        {
+          "size": "M",
+          "chest": 20,
+          "length": 28
+        },
+        {
+          "size": "L",
+          "chest": 22,
+          "length": 29
+        },
+        {
+          "size": "XL",
+          "chest": 24,
+          "length": 30
+        },
+        {
+          "size": "2XL",
+          "chest": 26,
+          "length": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "tee-17",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "unisex",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "material": "100% combed ring-spun cotton",
+    "weight": "4.2 oz",
+    "fit": "Unisex regular fit",
+    "care": "Machine wash cold inside out, tumble dry low, do not iron on print",
+    "printMethod": "screen print",
+    "madeBy": "reseller",
+    "licensed": true,
+    "graphic": true,
+    "stock": 0,
+    "cost": 9.5,
+    "title": "Book Lover Stack of Books T-Shirt, Reading Teacher Gift Tee",
+    "description": "A cozy stack of books with a sleeping cat on top. For readers, librarians and teachers.",
+    "colors": [
+      "Sage"
+    ],
+    "price": 26,
+    "tags": [
+      "graphic tee",
+      "unisex t-shirt",
+      "cotton tshirt",
+      "gift for him",
+      "gift for her",
+      "casual wear",
+      "book lover",
+      "reading shirt",
+      "librarian gift",
+      "teacher tee",
+      "bookworm",
+      "book club",
+      "cat and books"
+    ],
+    "imagePrompt": "a sage green t-shirt with an illustration of a stack of books with a sleeping cat on top",
+    "plantedFlaws": [
+      "out of stock (stock 0)",
+      "made by a reseller, which handmade marketplaces like Etsy restrict"
+    ],
+    "images": [
+      "images/tee-17.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "S",
+          "chest": 18,
+          "length": 27
+        },
+        {
+          "size": "M",
+          "chest": 20,
+          "length": 28
+        },
+        {
+          "size": "L",
+          "chest": 22,
+          "length": 29
+        },
+        {
+          "size": "XL",
+          "chest": 24,
+          "length": 30
+        },
+        {
+          "size": "2XL",
+          "chest": 26,
+          "length": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "tee-18",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Studio",
+    "department": "unisex",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "material": "100% combed ring-spun cotton",
+    "weight": "4.2 oz",
+    "fit": "Unisex regular fit",
+    "care": "Machine wash cold inside out, tumble dry low, do not iron on print",
+    "printMethod": "screen print",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": true,
+    "stock": 40,
+    "cost": 9.5,
+    "title": "NYC Skyline Graphic T-Shirt, New York City Souvenir Tee",
+    "description": "A crisp line illustration of the Manhattan skyline.",
+    "colors": [
+      "Ash"
+    ],
+    "price": 24,
+    "tags": [
+      "graphic tee",
+      "unisex t-shirt",
+      "cotton tshirt",
+      "gift for him",
+      "gift for her",
+      "casual wear",
+      "nyc shirt",
+      "new york tee",
+      "city skyline",
+      "manhattan",
+      "travel shirt",
+      "souvenir tee",
+      "big apple"
+    ],
+    "imagePrompt": "a light ash grey t-shirt with a black line-art illustration of the New York City skyline",
+    "plantedFlaws": [],
+    "images": [
+      "images/tee-18.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "S",
+          "chest": 18,
+          "length": 27
+        },
+        {
+          "size": "M",
+          "chest": 20,
+          "length": 28
+        },
+        {
+          "size": "L",
+          "chest": 22,
+          "length": 29
+        },
+        {
+          "size": "XL",
+          "chest": 24,
+          "length": 30
+        },
+        {
+          "size": "2XL",
+          "chest": 26,
+          "length": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "jeans-01",
+    "productType": "jeans",
+    "currency": "USD",
+    "brand": "Selerate Denim",
+    "department": "mens",
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "material": "98% cotton, 2% elastane, 12 oz denim",
+    "weight": "12 oz",
+    "care": "Wash cold inside out with like colours, hang dry",
+    "madeBy": "production_partner",
+    "licensed": true,
+    "graphic": false,
+    "processingDays": 3,
+    "cost": 24,
+    "title": "Men's Slim Fit Stretch Jeans, Dark Indigo Wash, 5-Pocket Denim",
+    "fit": "Slim fit, mid rise",
+    "description": "Our best-selling slim jean in a deep indigo with just enough stretch to move. Clean finish, no distressing.",
+    "colors": [
+      "Dark Indigo"
+    ],
+    "price": 68,
+    "tags": [
+      "mens jeans",
+      "slim jeans",
+      "stretch denim",
+      "blue jeans",
+      "denim pants",
+      "everyday jeans",
+      "work jeans",
+      "casual pants",
+      "five pocket jeans",
+      "dark wash",
+      "gift for him",
+      "denim",
+      "jeans"
+    ],
+    "imagePrompt": "men's slim fit dark indigo stretch jeans, folded neatly showing the front pockets",
+    "plantedFlaws": [],
+    "images": [
+      "images/jeans-01.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "28x32",
+          "waist": 28,
+          "inseam": 32
+        },
+        {
+          "size": "30x32",
+          "waist": 30,
+          "inseam": 32
+        },
+        {
+          "size": "32x32",
+          "waist": 32,
+          "inseam": 32
+        },
+        {
+          "size": "34x32",
+          "waist": 34,
+          "inseam": 32
+        },
+        {
+          "size": "36x32",
+          "waist": 36,
+          "inseam": 32
+        }
+      ]
+    }
+  },
+  {
+    "id": "jeans-02",
+    "productType": "jeans",
+    "currency": "USD",
+    "brand": "Selerate Denim",
+    "department": "womens",
+    "sizes": [
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30"
+    ],
+    "material": "100% cotton rigid denim",
+    "weight": "12 oz",
+    "care": "Wash cold inside out with like colours, hang dry",
+    "madeBy": "production_partner",
+    "licensed": true,
+    "graphic": false,
+    "processingDays": 3,
+    "cost": 24,
+    "title": "Women's High Rise Straight Leg Jeans, Light Wash Vintage Denim",
+    "fit": "High rise, straight leg",
+    "description": "A 90s-inspired straight leg with a high waist and a soft light-blue vintage wash.",
+    "colors": [
+      "Light Blue"
+    ],
+    "price": 72,
+    "tags": [
+      "womens jeans",
+      "high rise jeans",
+      "straight leg",
+      "vintage denim",
+      "90s jeans",
+      "light wash",
+      "mom jeans",
+      "rigid denim",
+      "denim pants",
+      "everyday jeans",
+      "gift for her",
+      "denim",
+      "jeans"
+    ],
+    "imagePrompt": "women's high rise straight leg light wash vintage jeans laid flat",
+    "plantedFlaws": [],
+    "images": [
+      "images/jeans-02.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "24x32",
+          "waist": 24,
+          "inseam": 32
+        },
+        {
+          "size": "25x32",
+          "waist": 25,
+          "inseam": 32
+        },
+        {
+          "size": "26x32",
+          "waist": 26,
+          "inseam": 32
+        },
+        {
+          "size": "27x32",
+          "waist": 27,
+          "inseam": 32
+        },
+        {
+          "size": "28x32",
+          "waist": 28,
+          "inseam": 32
+        },
+        {
+          "size": "29x32",
+          "waist": 29,
+          "inseam": 32
+        },
+        {
+          "size": "30x32",
+          "waist": 30,
+          "inseam": 32
+        }
+      ]
+    }
+  },
+  {
+    "id": "jeans-03",
+    "productType": "jeans",
+    "currency": "USD",
+    "brand": "Selerate Denim",
+    "department": "mens",
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "material": "98% cotton, 2% elastane, 12 oz denim",
+    "weight": "12 oz",
+    "care": "Wash cold inside out with like colours, hang dry",
+    "madeBy": "production_partner",
+    "licensed": true,
+    "graphic": false,
+    "processingDays": 3,
+    "cost": 24,
+    "title": "JEANS!!! \ud83d\udc56 CHEAP \ud83d\udc56",
+    "description": "jeans",
+    "colors": [
+      "Blue"
+    ],
+    "price": 35,
+    "tags": [
+      "jeans",
+      "cheap"
+    ],
+    "imagePrompt": "classic medium blue denim jeans laid flat",
+    "plantedFlaws": [
+      "emoji and all caps in title",
+      "no fit, rise or leg shape in title",
+      "thin description",
+      "fit missing",
+      "only 2 tags"
+    ],
+    "images": [
+      "images/jeans-03.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "28x32",
+          "waist": 28,
+          "inseam": 32
+        },
+        {
+          "size": "30x32",
+          "waist": 30,
+          "inseam": 32
+        },
+        {
+          "size": "32x32",
+          "waist": 32,
+          "inseam": 32
+        },
+        {
+          "size": "34x32",
+          "waist": 34,
+          "inseam": 32
+        },
+        {
+          "size": "36x32",
+          "waist": 36,
+          "inseam": 32
+        }
+      ]
+    }
+  },
+  {
+    "id": "jeans-04",
+    "productType": "jeans",
+    "currency": "USD",
+    "brand": "Selerate Denim",
+    "department": "mens",
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "weight": "12 oz",
+    "care": "Wash cold inside out with like colours, hang dry",
+    "madeBy": "production_partner",
+    "licensed": true,
+    "graphic": false,
+    "processingDays": 3,
+    "cost": 24,
+    "title": "Black Skinny Jeans for Men, Super Stretch",
+    "fit": "Skinny fit, low rise",
+    "description": "Jet black skinny jean with super stretch.",
+    "colors": [
+      "Black"
+    ],
+    "price": 55,
+    "tags": [
+      "mens jeans",
+      "slim jeans",
+      "stretch denim",
+      "blue jeans",
+      "denim pants",
+      "everyday jeans",
+      "work jeans",
+      "casual pants",
+      "five pocket jeans",
+      "dark wash",
+      "black jeans",
+      "skinny jeans",
+      "rocker jeans"
+    ],
+    "imagePrompt": "men's black skinny stretch jeans laid flat",
+    "plantedFlaws": [
+      "material missing"
+    ],
+    "images": [
+      "images/jeans-04.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "28x32",
+          "waist": 28,
+          "inseam": 32
+        },
+        {
+          "size": "30x32",
+          "waist": 30,
+          "inseam": 32
+        },
+        {
+          "size": "32x32",
+          "waist": 32,
+          "inseam": 32
+        },
+        {
+          "size": "34x32",
+          "waist": 34,
+          "inseam": 32
+        },
+        {
+          "size": "36x32",
+          "waist": 36,
+          "inseam": 32
+        }
+      ]
+    }
+  },
+  {
+    "id": "jeans-05",
+    "productType": "jeans",
+    "currency": "USD",
+    "brand": "Selerate Denim",
+    "department": "womens",
+    "sizes": [
+      "24",
+      "26",
+      "28",
+      "30"
+    ],
+    "material": "98% cotton, 2% elastane, 12 oz denim",
+    "weight": "12 oz",
+    "care": "Wash cold inside out with like colours, hang dry",
+    "madeBy": "production_partner",
+    "licensed": true,
+    "graphic": false,
+    "processingDays": 3,
+    "cost": 24,
+    "title": "Distressed Boyfriend Jeans, Women's Ripped Relaxed Fit Denim",
+    "fit": "Relaxed boyfriend fit",
+    "description": "Relaxed fit with ripped knees and rolled cuffs. Broken-in feel from day one.",
+    "colors": [
+      "Medium Blue"
+    ],
+    "price": 64,
+    "tags": [
+      "boyfriend jeans",
+      "ripped jeans",
+      "distressed denim",
+      "womens jeans",
+      "relaxed fit",
+      "rolled cuff",
+      "casual jeans",
+      "denim pants",
+      "gift for her",
+      "medium wash",
+      "street style",
+      "jeans",
+      "denim"
+    ],
+    "imagePrompt": "women's distressed boyfriend jeans with ripped knees and rolled cuffs, medium blue wash",
+    "plantedFlaws": [
+      "no size chart"
+    ],
+    "images": [
+      "images/jeans-05.jpg"
+    ]
+  },
+  {
+    "id": "jeans-06",
+    "productType": "jeans",
+    "currency": "USD",
+    "brand": "Selerate Denim",
+    "department": "mens",
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "material": "100% cotton Japanese selvedge denim",
+    "weight": "14 oz",
+    "care": "Avoid washing for the first 6 months; wash cold inside out, hang dry",
+    "madeBy": "me",
+    "licensed": true,
+    "graphic": false,
+    "processingDays": 3,
+    "cost": 70,
+    "title": "Selvedge Raw Denim Jeans, Japanese 14oz Straight Fit",
+    "fit": "Straight fit, mid rise",
+    "description": "Unwashed, unsanforized Japanese selvedge that fades to your life. Chain-stitched hems and copper rivets.",
+    "colors": [
+      "Raw Indigo"
+    ],
+    "price": 165,
+    "tags": [
+      "selvedge denim",
+      "raw denim",
+      "japanese denim",
+      "mens jeans",
+      "straight fit",
+      "heritage jeans",
+      "indigo",
+      "unsanforized",
+      "workwear",
+      "raw jeans",
+      "premium jeans",
+      "denim head gift",
+      "jeans"
+    ],
+    "imagePrompt": "raw indigo japanese selvedge denim jeans with the selvedge cuff turned up showing the red line",
+    "plantedFlaws": [],
+    "images": [
+      "images/jeans-06.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "28x32",
+          "waist": 28,
+          "inseam": 32
+        },
+        {
+          "size": "30x32",
+          "waist": 30,
+          "inseam": 32
+        },
+        {
+          "size": "32x32",
+          "waist": 32,
+          "inseam": 32
+        },
+        {
+          "size": "34x32",
+          "waist": 34,
+          "inseam": 32
+        },
+        {
+          "size": "36x32",
+          "waist": 36,
+          "inseam": 32
+        }
+      ]
+    }
+  },
+  {
+    "id": "jeans-07",
+    "productType": "t-shirt",
+    "currency": "USD",
+    "brand": "Selerate Denim",
+    "department": "mens",
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "material": "98% cotton, 2% elastane, 12 oz denim",
+    "weight": "12 oz",
+    "care": "Wash cold inside out with like colours, hang dry",
+    "madeBy": "production_partner",
+    "licensed": true,
+    "graphic": false,
+    "processingDays": 3,
+    "cost": 24,
+    "title": "Pants",
+    "description": "Blue pants, good quality.",
+    "colors": [
+      "Blue"
+    ],
+    "price": 50,
+    "tags": [
+      "pants",
+      "blue"
+    ],
+    "imagePrompt": "relaxed fit medium blue denim jeans, front view laid flat",
+    "plantedFlaws": [
+      "wrong category: productType is 't-shirt' for jeans",
+      "one-word title, doesn't say jeans",
+      "only 2 tags"
+    ],
+    "images": [
+      "images/jeans-07.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "28x32",
+          "waist": 28,
+          "inseam": 32
+        },
+        {
+          "size": "30x32",
+          "waist": 30,
+          "inseam": 32
+        },
+        {
+          "size": "32x32",
+          "waist": 32,
+          "inseam": 32
+        },
+        {
+          "size": "34x32",
+          "waist": 34,
+          "inseam": 32
+        },
+        {
+          "size": "36x32",
+          "waist": 36,
+          "inseam": 32
+        }
+      ]
+    }
+  },
+  {
+    "id": "jeans-08",
+    "productType": "jeans",
+    "currency": "USD",
+    "brand": "Selerate Denim",
+    "department": "kids",
+    "sizes": [
+      "2T",
+      "3T",
+      "4T",
+      "5T"
+    ],
+    "material": "98% cotton, 2% elastane, 12 oz denim",
+    "weight": "12 oz",
+    "madeBy": "production_partner",
+    "licensed": true,
+    "graphic": false,
+    "processingDays": 3,
+    "cost": 10,
+    "title": "Kids Pull-On Jeans with Elastic Waist, Toddler Denim",
+    "fit": "Pull-on relaxed fit",
+    "description": "Soft stretch denim with a comfy elastic waistband. Easy on, easy off.",
+    "colors": [
+      "Medium Blue"
+    ],
+    "price": 28,
+    "tags": [
+      "kids jeans",
+      "toddler jeans",
+      "pull on jeans",
+      "elastic waist",
+      "kids denim",
+      "boys jeans",
+      "girls jeans",
+      "toddler pants",
+      "soft denim",
+      "play clothes",
+      "back to school",
+      "kids clothing",
+      "jeans"
+    ],
+    "imagePrompt": "toddler pull-on jeans with elastic waistband, medium blue, laid flat",
+    "plantedFlaws": [
+      "care missing",
+      "no size chart for kids sizes"
+    ],
+    "images": [
+      "images/jeans-08.jpg"
+    ]
+  },
+  {
+    "id": "jeans-09",
+    "productType": "jeans",
+    "currency": "USD",
+    "brand": "Selerate Denim",
+    "department": "womens",
+    "sizes": [
+      "24",
+      "26",
+      "28",
+      "30",
+      "32"
+    ],
+    "material": "98% cotton, 2% elastane, 12 oz denim",
+    "weight": "12 oz",
+    "care": "Wash cold inside out with like colours, hang dry",
+    "madeBy": "production_partner",
+    "licensed": true,
+    "graphic": false,
+    "processingDays": 3,
+    "cost": 24,
+    "title": "Wide Leg Jeans Women High Waisted Baggy Denim Pants Y2K Style Trendy Fashion Streetwear Loose Fit Palazzo Flare Jeans For Women Teen Girls",
+    "fit": "Wide leg, high rise",
+    "description": "Wide leg, high waist, all the Y2K vibes.",
+    "colors": [
+      "Ice Blue"
+    ],
+    "price": 58,
+    "tags": [
+      "wide leg jeans",
+      "y2k jeans",
+      "baggy jeans",
+      "high waisted",
+      "womens jeans",
+      "streetwear",
+      "loose fit",
+      "palazzo jeans",
+      "flare jeans",
+      "teen fashion",
+      "trendy denim",
+      "light wash",
+      "jeans"
+    ],
+    "imagePrompt": "women's high waisted wide leg baggy jeans in a very light ice blue wash",
+    "plantedFlaws": [
+      "keyword-stuffed title over 140 characters"
+    ],
+    "images": [
+      "images/jeans-09.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "24x32",
+          "waist": 24,
+          "inseam": 32
+        },
+        {
+          "size": "26x32",
+          "waist": 26,
+          "inseam": 32
+        },
+        {
+          "size": "28x32",
+          "waist": 28,
+          "inseam": 32
+        },
+        {
+          "size": "30x32",
+          "waist": 30,
+          "inseam": 32
+        },
+        {
+          "size": "32x32",
+          "waist": 32,
+          "inseam": 32
+        }
+      ]
+    }
+  },
+  {
+    "id": "jeans-10",
+    "productType": "jeans",
+    "currency": "USD",
+    "brand": "Selerate Denim",
+    "department": "mens",
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "material": "98% cotton, 2% elastane, 12 oz denim",
+    "weight": "12 oz",
+    "care": "Wash cold inside out with like colours, hang dry",
+    "madeBy": "production_partner",
+    "licensed": true,
+    "graphic": false,
+    "processingDays": 3,
+    "cost": 24,
+    "title": "Carpenter Work Jeans, Men's Relaxed Fit Utility Denim",
+    "fit": "Relaxed fit",
+    "description": "Heavy-duty carpenter jean with hammer loop and tool pockets.",
+    "colors": [
+      "Stonewash Blue"
+    ],
+    "price": 24,
+    "tags": [
+      "mens jeans",
+      "slim jeans",
+      "stretch denim",
+      "blue jeans",
+      "denim pants",
+      "everyday jeans",
+      "work jeans",
+      "casual pants",
+      "five pocket jeans",
+      "carpenter jeans",
+      "utility pants",
+      "workwear",
+      "hammer loop"
+    ],
+    "imagePrompt": "men's relaxed fit carpenter work jeans with hammer loop and tool pockets, stonewash blue",
+    "plantedFlaws": [
+      "price equals cost, so it loses money after fees"
+    ],
+    "images": [
+      "images/jeans-10.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "28x32",
+          "waist": 28,
+          "inseam": 32
+        },
+        {
+          "size": "30x32",
+          "waist": 30,
+          "inseam": 32
+        },
+        {
+          "size": "32x32",
+          "waist": 32,
+          "inseam": 32
+        },
+        {
+          "size": "34x32",
+          "waist": 34,
+          "inseam": 32
+        },
+        {
+          "size": "36x32",
+          "waist": 36,
+          "inseam": 32
+        }
+      ]
+    }
+  },
+  {
+    "id": "jeans-11",
+    "productType": "jeans",
+    "currency": "USD",
+    "brand": "Levi's",
+    "department": "mens",
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "material": "98% cotton, 2% elastane, 12 oz denim",
+    "weight": "12 oz",
+    "care": "Wash cold inside out with like colours, hang dry",
+    "madeBy": "reseller",
+    "licensed": false,
+    "graphic": false,
+    "processingDays": 3,
+    "cost": 24,
+    "title": "Levi's 501 Original Fit Jeans",
+    "fit": "Original straight fit",
+    "description": "Classic 501 button fly.",
+    "colors": [
+      "Medium Stonewash"
+    ],
+    "price": 45,
+    "tags": [
+      "levis",
+      "501",
+      "button fly",
+      "jeans"
+    ],
+    "imagePrompt": "classic medium stonewash straight leg button-fly jeans laid flat, no logos",
+    "plantedFlaws": [
+      "uses another brand's trademark (licensed=false, resold)",
+      "only 4 tags"
+    ],
+    "images": [
+      "images/jeans-11.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "28x32",
+          "waist": 28,
+          "inseam": 32
+        },
+        {
+          "size": "30x32",
+          "waist": 30,
+          "inseam": 32
+        },
+        {
+          "size": "32x32",
+          "waist": 32,
+          "inseam": 32
+        },
+        {
+          "size": "34x32",
+          "waist": 34,
+          "inseam": 32
+        },
+        {
+          "size": "36x32",
+          "waist": 36,
+          "inseam": 32
+        }
+      ]
+    }
+  },
+  {
+    "id": "jeans-12",
+    "productType": "jeans",
+    "currency": "USD",
+    "brand": "Selerate Denim",
+    "department": "womens",
+    "sizes": [
+      "24",
+      "26",
+      "28",
+      "30",
+      "32"
+    ],
+    "material": "98% cotton, 2% elastane, 12 oz denim",
+    "weight": "12 oz",
+    "care": "Wash cold inside out with like colours, hang dry",
+    "madeBy": "production_partner",
+    "licensed": true,
+    "graphic": false,
+    "processingDays": 3,
+    "cost": 24,
+    "title": "Bootcut Jeans, Women's Mid Rise Stretch Denim, Dark Wash",
+    "fit": "Mid rise bootcut",
+    "description": "A flattering bootcut that balances boots and heels, in a forgiving stretch dark wash.",
+    "colors": [
+      "Dark Blue"
+    ],
+    "price": 62,
+    "tags": [
+      "bootcut jeans",
+      "womens jeans",
+      "mid rise",
+      "stretch denim",
+      "dark wash",
+      "flare",
+      "western jeans",
+      "boot cut",
+      "denim pants",
+      "gift for her",
+      "everyday jeans",
+      "jeans",
+      "denim"
+    ],
+    "imagePrompt": "women's mid rise bootcut stretch jeans in dark blue wash laid flat",
+    "plantedFlaws": [],
+    "images": [
+      "images/jeans-12.jpg"
+    ],
+    "sizeChart": {
+      "unit": "in",
+      "rows": [
+        {
+          "size": "24x32",
+          "waist": 24,
+          "inseam": 32
+        },
+        {
+          "size": "26x32",
+          "waist": 26,
+          "inseam": 32
+        },
+        {
+          "size": "28x32",
+          "waist": 28,
+          "inseam": 32
+        },
+        {
+          "size": "30x32",
+          "waist": 30,
+          "inseam": 32
+        },
+        {
+          "size": "32x32",
+          "waist": 32,
+          "inseam": 32
+        }
+      ]
+    }
+  }
+]

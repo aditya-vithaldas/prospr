@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Store manager · Printify plugin (dev)</title>
+<style>
+  body { margin:0; font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:#1b1d21; display:flex; height:100vh; background:#f5f6f8; }
+  .main { flex:1; overflow:auto; padding:20px 28px; }
+  .side { width:380px; border-left:1px solid #e6e8eb; background:#fff; display:flex; flex-direction:column; }
+  .side iframe { flex:1; border:0; width:100%; }
+  h1 { font-size:18px; margin:0 0 4px; } h2 { font-size:13px; margin:22px 0 8px; color:#6b7078; text-transform:uppercase; letter-spacing:.05em; }
+  .box { background:#fff; border:1px solid #e6e8eb; border-radius:12px; padding:14px; }
+  .chat { min-height:60px; max-height:220px; overflow:auto; font-size:13px; }
+  .chat .u { margin:6px 0; } .chat .a { margin:6px 0; color:#2f6fed; }
+  .row { display:flex; gap:8px; margin-top:10px; } input { flex:1; font:inherit; padding:9px 11px; border:1px solid #e6e8eb; border-radius:8px; }
+  button { font:inherit; border:1px solid #e6e8eb; background:#fff; border-radius:8px; padding:8px 12px; cursor:pointer; }
+  button.p { background:#2f6fed; color:#fff; border-color:#2f6fed; font-weight:600; }
+  .gaps { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; }
+  .gap .q { font-weight:600; } .muted { color:#6b7078; font-size:12px; }
+  .prods { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; }
+  .prod img { width:100%; border-radius:8px; background:#eef0f2; } .prod .t { font-size:12.5px; font-weight:600; margin-top:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .pill { font-size:11px; padding:2px 7px; border-radius:99px; background:#f0f5ff; color:#2f6fed; }
+</style></head>
+<body>
+<div class="main">
+  <h1>Lightweight Store Manager <span class="muted">· Printify plugin dev harness</span></h1>
+  <div class="muted">Stand-in for the main app: same plugin contract, sample gaps, in-memory data, mock Printify and Etsy.</div>
+  <h2>Ask the agent</h2>
+  <div class="box"><div class="chat" id="chat"><div class="a">Ask me to create a product, e.g. "make a navy hoodie that says Night Shift, badge style".</div></div>
+    <div class="row"><input id="ask" placeholder="Create a product…"><button class="p" id="send">Send</button></div></div>
+  <h2>Gaps from platform analysis (sample)</h2>
+  <div class="gaps" id="gaps"></div>
+  <h2>Products in the store</h2>
+  <div class="prods" id="prods"><span class="muted">None yet.</span></div>
+</div>
+<div class="side"><iframe id="panel" src="/plugins/printify/panel.html"></iframe></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const say = (cls, t) => { const d = document.createElement('div'); d.className = cls; d.textContent = t; $('chat').append(d); $('chat').scrollTop = 1e9; };
+async function ask() {
+  const prompt = $('ask').value.trim(); if (!prompt) return; $('ask').value = ''; say('u', 'You: ' + prompt);
+  say('a', 'Agent: calling printify_create_product…');
+  const r = await fetch('/api/tools/printify_create_product', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt }) }).then((r) => r.json());
+  if (r.error) return say('a', 'Agent: ' + r.error);
+  say('a', `Agent: drafted "${r.title.slice(0, 70)}…" at $${r.price}. It's open in the panel on the right; nothing is on Printify or Etsy yet.`);
+  $('panel').src = '/plugins/printify/panel.html?draftId=' + r._id; loadProducts();
+}
+$('send').onclick = ask; $('ask').onkeydown = (e) => { if (e.key === 'Enter') ask(); };
+async function loadGaps() {
+  const gaps = await fetch('/api/gaps').then((r) => r.json());
+  $('gaps').innerHTML = gaps.map((g) => `<div class="box gap"><span class="pill">${g.platform} · ${g.kind.replace('_', ' ')}</span><div class="q" style="margin-top:6px">"${esc(g.query)}"</div>
+    <div class="muted">~${g.monthlySearches.toLocaleString()} searches/mo · ${g.results} results</div><div class="row"><button data-g="${g.id}">Create a product for this gap</button></div></div>`).join('');
+  [...$('gaps').querySelectorAll('button')].forEach((b) => { b.onclick = () => { $('panel').src = '/plugins/printify/panel.html?gapId=' + b.dataset.g; }; });
+}
+async function loadProducts() {
+  const drafts = await fetch('/api/plugins/printify/drafts').then((r) => r.json());
+  if (!drafts.length) return;
+  $('prods').innerHTML = drafts.map((d) => `<div class="box prod" data-id="${d._id}" style="cursor:pointer"><img src="/api/plugins/printify/${d.mockups[0].url}"><div class="t">${esc(d.title)}</div><div class="muted">$${d.price} · ${d.status}${d.etsy && d.etsy.listingId ? ' · Etsy #' + d.etsy.listingId : ''}</div></div>`).join('');
+  [...$('prods').children].forEach((el) => { el.onclick = () => { $('panel').src = '/plugins/printify/panel.html?draftId=' + el.dataset.id; }; });
+}
+window.addEventListener('message', (e) => { if (e.data && e.data.source === 'printify') loadProducts(); });
+loadGaps(); loadProducts();
+</script>
+</body></html>
