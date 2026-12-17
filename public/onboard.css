@@ -264,3 +264,7 @@ h2{font-size:18px;margin:0 0 10px}
 .sugedit label{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;font-size:14px;color:var(--ink2)}
 .sugedit input,.sugedit textarea{font:inherit;font-size:15px;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%;box-sizing:border-box}
 .sugedit{text-align:left}
+
+.top .startover{margin-left:16px;background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;color:var(--ink2);cursor:pointer}
+.top .startover:hover{border-color:#c0392b;color:#c0392b}
+.top .startover[hidden]{display:none}

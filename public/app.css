@@ -157,3 +157,6 @@ input:focus, textarea:focus { box-shadow: 0 0 0 3px var(--accent-soft); }
 .chip.soon{background:transparent;border:1px dashed var(--line);color:var(--ink3, #8a8a8f)}
 .tabs button.soon{opacity:.55;cursor:not-allowed}
 .tabs button.soon .small{margin-left:4px;font-weight:400}
+
+.startover{margin:-8px 10px 14px;align-self:flex-start;background:none;border:1px solid var(--border);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;color:var(--ink2);cursor:pointer}
+.startover:hover{border-color:var(--bad, #c0392b);color:var(--bad, #c0392b)}

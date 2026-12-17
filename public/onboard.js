@@ -478,6 +478,16 @@ async function saleToast() {
 
 // ---------- start ----------
 state = await api('/api/state').catch(() => ({}));
+{
+  const b = document.getElementById('startover');
+  if (b && (state.counts?.products || state.onboarded)) {
+    b.hidden = false;
+    b.onclick = async () => {
+      if (!window.confirm(`Start over?\n\nThis removes all ${state.counts?.products || 0} products and their orders from Prospr so you can onboard again.\nYour Etsy shop itself is not changed.`)) return;
+      try { await api('/api/start-over', { confirm: 'start over' }); location.href = '/onboard.html'; } catch (e) { window.alert(`Couldn't start over: ${e.message}`); }
+    };
+  }
+}
 const qs = new URLSearchParams(location.search);
 const go = { q1, q2, q3, etsy: etsySuccess, fix: fixList, choose, done: () => dashboard(qs.get('n') || 0) }[qs.get('screen')];
 if (qs.get('src')) answers.source = qs.get('src');

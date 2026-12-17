@@ -345,6 +345,13 @@ window.addEventListener('message', (e) => { if (e.data?.source && e.origin === l
 
 await refreshMeta();
 route();
+document.getElementById('startover')?.addEventListener('click', startOverFlow);
+async function startOverFlow() {
+  const n = state?.counts?.products || 0;
+  if (!window.confirm(`Start over?\n\nThis removes all ${n} products and their orders from Prospr so you can onboard again.\nYour Etsy shop itself is not changed.`)) return;
+  try { await api('/api/start-over', { confirm: 'start over' }); location.href = '/onboard.html'; }
+  catch (e) { window.alert(`Couldn't start over: ${e.message}`); }
+}
 if (state?.onboarded !== false) startActivity({ firstDelay: new URLSearchParams(location.search).has('activity') ? 300 : 6000 });
 pollActivity();
 const wantPanel = new URLSearchParams(location.search).get('panel');

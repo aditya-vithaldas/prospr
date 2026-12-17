@@ -75,6 +75,11 @@ app.post('/api/uploads/:batch/import', ok(async (req) => {
 
 // ---- store connection (UI only) ----
 app.post('/api/connect/demo', ok(() => svc.connectDemoShop()));
+// Start over (UI only, like store connection): needs an explicit confirm word.
+app.post('/api/start-over', ok((req) => {
+  if (req.body?.confirm !== 'start over') throw new Error('Confirm with {"confirm":"start over"}');
+  return svc.startOver();
+}));
 const redirectUri = (req) => process.env.ETSY_REDIRECT_URI || `http://localhost:${PORT}/auth/etsy/callback`;
 app.get('/auth/etsy', (req, res) => {
   if (!etsy.etsyConfigured()) return res.status(400).send('Set ETSY_KEYSTRING (and ETSY_SHARED_SECRET) in .env first.');

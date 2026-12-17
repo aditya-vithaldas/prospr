@@ -601,3 +601,18 @@ export async function recheckAll() {
   }
   return n;
 }
+
+/**
+ * Start over: delete this app's own products, orders, analyses and activity, and
+ * forget onboarding, so it can run again. Never touches the Etsy shop itself, and keeps
+ * a live Etsy connection (only the demo shop is forgotten). UI only, not an MCP tool.
+ */
+export async function startOver() {
+  const counts = { products: (await products().all()).length, orders: (await orders().all()).length };
+  for (const name of ['products', 'orders', 'analyses', 'activity']) await col(name).clear();
+  for (const key of ['preferences', 'sources', 'gaps']) await col('settings').remove(key);
+  const conn = await getSetting('etsy');
+  if (conn && conn.mode !== 'live') await col('settings').remove('etsy');
+  await logActivity('reset', `Started over: removed ${counts.products} products and ${counts.orders} orders`);
+  return { ok: true, removed: counts, keptEtsyConnection: conn?.mode === 'live' };
+}
