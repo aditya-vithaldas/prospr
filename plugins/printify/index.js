@@ -42,7 +42,7 @@ export async function register({ app, db, tools, ui, events }) {
   app.use('/api/plugins/printify', r);
   app.use('/plugins/printify', express.static(path.join(DIR, 'public')));
 
-  ui?.panel?.({ id: 'printify', title: 'Create product', url: '/plugins/printify/panel.html', icon: 'shirt' });
+  ui?.panel?.({ id: 'printify', title: 'Design with Printify', url: '/plugins/printify/panel.html', icon: 'shirt' });
   ui?.action?.({ id: 'printify-fill-gap', label: 'Create a product for this gap', where: 'gap', panel: 'printify' });
   ui?.action?.({ id: 'printify-edit', label: 'Edit print-on-demand product', where: 'product', panel: 'printify' });
 

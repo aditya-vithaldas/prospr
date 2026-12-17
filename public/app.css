@@ -187,3 +187,4 @@ input:focus, textarea:focus { box-shadow: 0 0 0 3px var(--accent-soft); }
 .chart .ax{font-size:14px}
 .chart .cross,.chart .dot{opacity:0} .chart:hover .cross,.chart:hover .dot{opacity:1}
 .dash-rec a.btn{text-decoration:none}
+.nav-section { margin: 18px 12px 6px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }

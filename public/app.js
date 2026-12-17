@@ -44,7 +44,7 @@ async function refreshMeta() {
   $('#nav-ord').textContent = open || '';
   const i = state.integrations;
   $('#nav-foot').innerHTML = `${state.connected ? `Connected: ${esc(state.connected.shopName || state.connected.ref || state.connected.type)}<br>` : ''}Agent: ${i.claude ? 'Claude' : 'rules only'}<br>Storage: ${i.store === 'mongodb' ? 'MongoDB' : 'local file'}`;
-  $('#nav-plugins').innerHTML = (state.ui?.panels || []).map((p) => `<a href="#" data-panel="${esc(p.id)}">${esc(p.title)}</a>`).join('');
+  { const ps = state.ui?.panels || []; $('#nav-plugins').innerHTML = ps.length ? '<div class="nav-section">Extensions</div>' + ps.map((p) => `<a href="#" data-panel="${esc(p.id)}">${esc(p.title)}</a>`).join('') : ''; }
 }
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-panel]');
