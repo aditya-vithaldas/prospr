@@ -160,3 +160,30 @@ input:focus, textarea:focus { box-shadow: 0 0 0 3px var(--accent-soft); }
 
 .startover{margin:-8px 10px 14px;align-self:flex-start;background:none;border:1px solid var(--border);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;color:var(--ink2);cursor:pointer}
 .startover:hover{border-color:var(--bad, #c0392b);color:var(--bad, #c0392b)}
+
+/* Dashboard */
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.dash-stat{background:var(--surface,#fff);border:1px solid var(--border);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.dash-stat span{font-size:14px;color:var(--ink2)}
+.dash-stat b{font-family:'Space Grotesk',sans-serif;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.dash-stat em{font-style:normal;font-size:13px;color:var(--ink2)}
+.dash-stat em.up::first-letter{color:#1e7a4c} .dash-stat em.down::first-letter{color:#c0392b}
+.dash-stat:hover{border-color:var(--ink2)}
+.dash-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.chart{position:relative;margin-top:8px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart .grid{stroke:var(--border);stroke-width:1}
+.chart .ax{font-size:11px;fill:var(--ink2);font-variant-numeric:tabular-nums}
+.chart .bar{fill:#2F5BEA;opacity:.85} .chart .bar.on{opacity:1}
+.chart .line{fill:none;stroke:#2F5BEA;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .area{fill:#2F5BEA;opacity:.08}
+.chart .cross{stroke:var(--ink2);stroke-width:1;stroke-dasharray:2 3}
+.chart .dot{fill:#2F5BEA;stroke:#fff;stroke-width:2}
+.chart .tip{position:absolute;top:-6px;transform:translateX(-50%);background:var(--ink,#1B1B1F);color:#fff;border-radius:8px;padding:4px 8px;font-size:12px;white-space:nowrap;pointer-events:none}
+.chart .tip span{opacity:.75}
+.dash-rec{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid var(--border)}
+.dash-rec > div:first-child{display:flex;flex-direction:column;gap:2px}
+@media (max-width:900px){.dash-stats{grid-template-columns:1fr 1fr}.dash-cols{grid-template-columns:1fr}}
+.chart .ax{font-size:14px}
+.chart .cross,.chart .dot{opacity:0} .chart:hover .cross,.chart:hover .dot{opacity:1}
+.dash-rec a.btn{text-decoration:none}

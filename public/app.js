@@ -27,11 +27,11 @@ async function act(btn, fn, done) {
 }
 
 // ---------- routing ----------
-const views = { onboard, catalog, product, platforms, orders, principles, mcp };
+const views = { home, onboard, catalog, product, platforms, orders, principles, mcp };
 function route() {
   const [name, arg] = (location.hash.slice(1) || '').split('/');
   if (!state.onboarded) { location.replace('/onboard.html'); return; } // first run: full-screen onboarding, no menu
-  const v = views[name] ? name : 'catalog';
+  const v = views[name] ? name : 'home';
   document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === (v === 'product' ? 'catalog' : v)));
   views[v](decodeURIComponent(arg || '')).catch((e) => { $('#work').innerHTML = `<div class="card">${esc(e.message)}</div>`; });
 }
@@ -112,6 +112,74 @@ async function onboard() {
   $('#rev').onclick = (e) => act(e.target, () => tool('review_all', { onlyUnreviewed: false }), 'The agent is reviewing; follow along on the right');
 }
 
+// ---------- Dashboard: signals, sales chart, views chart, 2-3 recommendations ----------
+const fmtDay = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+function signalTile(label, value, change, href) {
+  const up = change >= 0;
+  return `<a class="dash-stat" href="${href}"><span>${label}</span><b>${value}</b><em class="${up ? 'up' : 'down'}">${up ? '▲' : '▼'} ${Math.abs(change)}% vs last week</em></a>`;
+}
+/** One-series SVG chart. kind 'bar' or 'line'. Hover: per-bar tooltip, or crosshair for the line. */
+function miniChart(el, days, key, kind, fmt) {
+  const W = 560, H = 200, L = 40, R = 10, T = 12, B = 26, pw = W - L - R, ph = H - T - B;
+  const max = Math.max(1, ...days.map((d) => d[key]));
+  const step = Math.pow(10, Math.floor(Math.log10(max))); const top = Math.ceil(max / step) * step;
+  const y = (v) => T + ph - (v / top) * ph;
+  const xw = pw / days.length;
+  const x = (i) => L + xw * i + xw / 2;
+  const ticks = [0, top / 2, top];
+  let marks = '';
+  if (kind === 'bar') {
+    const bw = Math.max(2, xw * 0.68);
+    marks = days.map((d, i) => { const h = Math.max(d[key] ? 1 : 0, T + ph - y(d[key])); const x0 = L + xw * i + (xw - bw) / 2, y0 = T + ph - h, r = Math.min(4, bw / 2, h);
+      return `<path data-i="${i}" class="bar" d="M${x0},${T + ph}V${y0 + r}Q${x0},${y0} ${x0 + r},${y0}H${x0 + bw - r}Q${x0 + bw},${y0} ${x0 + bw},${y0 + r}V${T + ph}Z"/>`; }).join('');
+  } else {
+    const pts = days.map((d, i) => `${x(i)},${y(d[key])}`).join(' ');
+    marks = `<polygon class="area" points="${x(0)},${T + ph} ${pts} ${x(days.length - 1)},${T + ph}"/><polyline class="line" points="${pts}"/><line class="cross" y1="${T}" y2="${T + ph}" x1="-10" x2="-10"/><circle class="dot" r="4" cx="-10" cy="-10"/>`;
+  }
+  const lab = [0, Math.floor(days.length / 2), days.length - 1];
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(key)} per day, last ${days.length} days">
+    ${ticks.map((t) => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${fmt(t)}</text>`).join('')}
+    ${marks}
+    ${lab.map((i) => `<text class="ax" x="${x(i)}" y="${H - 6}" text-anchor="middle">${fmtDay(days[i].date)}</text>`).join('')}
+    <rect class="hit" x="${L}" y="${T}" width="${pw}" height="${ph}" fill="transparent"/></svg><div class="tip" hidden></div>`;
+  const svg = el.querySelector('svg'), tip = el.querySelector('.tip');
+  const show = (i) => {
+    const d = days[i]; if (!d) return;
+    tip.replaceChildren(Object.assign(document.createElement('b'), { textContent: fmt(d[key]) }), Object.assign(document.createElement('span'), { textContent: ` ${fmtDay(d.date)}` }));
+    tip.hidden = false; tip.style.left = `${(x(i) / W) * 100}%`;
+    svg.querySelectorAll('.bar').forEach((b) => b.classList.toggle('on', +b.dataset.i === i));
+    const c = svg.querySelector('.cross'); if (c) { c.setAttribute('x1', x(i)); c.setAttribute('x2', x(i)); const dt = svg.querySelector('.dot'); dt.setAttribute('cx', x(i)); dt.setAttribute('cy', y(d[key])); }
+  };
+  svg.addEventListener('pointermove', (e) => { const r = svg.getBoundingClientRect(); show(Math.min(days.length - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width * W - L) / xw)))); });
+  svg.addEventListener('pointerleave', () => { tip.hidden = true; svg.querySelectorAll('.bar.on').forEach((b) => b.classList.remove('on')); const c = svg.querySelector('.cross'); if (c) { c.setAttribute('x1', -10); c.setAttribute('x2', -10); svg.querySelector('.dot').setAttribute('cx', -10); } });
+}
+async function home() {
+  const [stats, recs] = await Promise.all([tool('shop_stats', {}), tool('recommendations', {}).catch(() => [])]);
+  const euro = (v) => `€${Math.round(v).toLocaleString()}`;
+  const sample = stats.sample ? '<span class="chip sample">Sample data</span>' : '';
+  $('#work').innerHTML = `
+    <div class="row between"><h1>Your shop this week</h1>${sample}</div>
+    <div class="dash-stats">
+      ${signalTile('Views', stats.week.views.toLocaleString(), stats.change.views, '#catalog')}
+      ${signalTile('Favourites', stats.week.favorites, stats.change.favorites, '#catalog')}
+      ${signalTile('Orders', stats.week.orders, stats.change.orders, '#orders')}
+      ${signalTile('Sales', euro(stats.week.revenue), stats.change.revenue, '#orders')}
+    </div>
+    <div class="dash-cols">
+      <section class="card"><div class="row between"><h2>Sales per day</h2><span class="small muted">last 30 days</span></div><div class="chart" id="ch-sales"></div></section>
+      <section class="card"><div class="row between"><h2>Views per day</h2><span class="small muted">last 30 days</span></div><div class="chart" id="ch-views"></div></section>
+    </div>
+    <section class="card stack"><h2>Recommended</h2>
+      ${recs.length ? recs.map((r) => `<div class="dash-rec" data-rec="${esc(r.id)}"><div><b>${esc(r.title)}</b><span class="small muted">${esc(r.why)}</span></div>
+        <div class="row">${r.approve.href ? `<a class="btn sm primary" href="${esc(r.approve.href)}">${esc(r.approve.label)}</a>` : `<button class="btn sm primary" data-approve="${esc(r.id)}">${esc(r.approve.label)}</button>`}<button class="btn sm ghost" data-dismiss-rec="${esc(r.id)}">Dismiss</button></div></div>`).join('') : '<p class="muted">Nothing to do right now.</p>'}
+    </section>`;
+  miniChart($('#ch-sales'), stats.days, 'revenue', 'bar', euro);
+  miniChart($('#ch-views'), stats.days, 'views', 'line', (v) => Math.round(v).toLocaleString());
+  const byId = Object.fromEntries(recs.map((r) => [r.id, r]));
+  document.querySelectorAll('[data-approve]').forEach((b) => (b.onclick = () => { const r = byId[b.dataset.approve]; act(b, () => tool(r.approve.tool, r.approve.args), 'Done'); }));
+  document.querySelectorAll('[data-dismiss-rec]').forEach((b) => (b.onclick = () => act(b, () => tool('dismiss_recommendation', { id: b.dataset.dismissRec }), 'Dismissed')));
+}
+
 // ---------- Catalog ----------
 function dots(p) {
   return `<span class="dots">${Object.entries(PLAT).map(([id, n]) => {
@@ -129,7 +197,7 @@ async function catalog() {
   const shown = ui.filter === 'all' ? list : list.filter((p) => p.status === ui.filter);
   $('#work').innerHTML = `
     <div class="row between"><div class="page-head"><img src="/illustrations/details.png" alt=""><div><h1>Catalog</h1><p class="muted" style="margin:4px 0 0">${list.length} products · ${n('on_track')} on track · ${n('needs_work')} need work · ${n('blocked')} blocked</p></div></div>
-    <button class="btn primary" id="rev">Review all with the agent</button></div>
+    <div class="row"><a class="btn outline" href="/onboard.html">Add products</a><button class="btn primary" id="rev">Review all with the agent</button></div></div>
     <div class="filters" role="group" aria-label="Filter">${[['all', 'All'], ['blocked', 'Blocked'], ['needs_work', 'Needs work'], ['on_track', 'On track']].map(([k, l]) => `<button class="${ui.filter === k ? 'on' : ''}" data-f="${k}">${l}</button>`).join('')}</div>
     <div class="grid">${shown.map((p) => `
       <button class="card product" data-id="${esc(p.id)}">

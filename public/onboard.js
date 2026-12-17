@@ -456,7 +456,7 @@ async function dashboard(listed) {
       <div class="stat"><b>${score.score}</b><span>store score</span></div>
       <div class="stat"><b>${score.readyPerPlatform.etsy}</b><span>ready for Etsy</span></div>
     </div>
-    <div class="row"><a class="btn primary" href="/#catalog">Open my store</a><a class="btn secondary" href="/#orders">Orders</a></div>
+    <div class="row"><a class="btn primary" href="/#home">Open my store</a><a class="btn secondary" href="/#orders">Orders</a></div>
     ${simulated ? '<p class="hint">Demo mode: listings are simulated until your live Etsy shop is connected.</p>' : ''}
   </div>`);
   $('#steps').innerHTML = '';

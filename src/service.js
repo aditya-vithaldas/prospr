@@ -616,3 +616,52 @@ export async function startOver() {
   await logActivity('reset', `Started over: removed ${counts.products} products and ${counts.orders} orders`);
   return { ok: true, removed: counts, keptEtsyConnection: conn?.mode === 'live' };
 }
+
+/** Dashboard: 2-3 simple recommendations the seller approves or dismisses. */
+export async function recommendations() {
+  const dismissed = await getSetting('dismissedRecs', []);
+  const seen = new Set();
+  const groups = (await topFixes(30)).filter((g) => !dismissed.includes(`fix-${g.principle}`) && !dismissed.includes(`ask-${g.principle}`))
+    .filter((g) => { const k = `${g.fixable > 0}-${g.principle}`; if (seen.has(k)) return false; seen.add(k); return true; });
+  const out = [];
+  for (const g of groups.filter((x) => x.fixable > 0).slice(0, 2)) {
+    out.push({ id: `fix-${g.principle}`, title: `${g.label} on ${g.fixable} product${g.fixable > 1 ? 's' : ''}`, why: WHY[g.principle]?.[1] || g.example,
+      approve: { label: 'Do it', tool: 'apply_fix_everywhere', args: { principle: g.principle } } });
+  }
+  const ask = groups.find((x) => x.fixable === 0 && x.severity === 'blocker');
+  if (ask) out.push({ id: `ask-${ask.principle}`, title: `Check ${ask.count} product${ask.count > 1 ? 's' : ''}: ${ask.example.split(/[;.]/)[0].toLowerCase()}`, why: WHY[ask.principle]?.[1] || 'Only you can confirm this.',
+    approve: { label: 'Review', href: `/#product/${encodeURIComponent(ask.products[0])}` } });
+  return out.slice(0, 3);
+}
+export async function dismissRecommendation(id) {
+  const d = await getSetting('dismissedRecs', []);
+  await setSetting('dismissedRecs', [...new Set([...d, id])]);
+  return { ok: true };
+}
+
+/**
+ * Shop stats for the dashboard: daily views, favourites, orders and revenue, last 30 days.
+ * Etsy's API doesn't share listing views, so this is SAMPLE data (seeded, stable per day) until
+ * shop stats are connected; the UI labels it.
+ */
+export async function shopStats() {
+  const days = 30, out = [];
+  const seed = (n) => { const x = Math.sin(n * 9301 + 49297) * 233280; return x - Math.floor(x); };
+  const today = new Date(); today.setUTCHours(0, 0, 0, 0);
+  const n = Math.max(1, (await products().all()).length);
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(today.getTime() - i * 864e5);
+    const k = Math.floor(d.getTime() / 864e5);
+    const trend = 1 + (days - i) / days * 0.6;
+    const weekend = [0, 6].includes(d.getUTCDay()) ? 1.25 : 1;
+    const views = Math.round(n * 2.2 * trend * weekend * (0.75 + seed(k) * 0.5));
+    const favorites = Math.round(views * (0.05 + seed(k + 1) * 0.04));
+    const orders = Math.round(views * (0.012 + seed(k + 2) * 0.02));
+    out.push({ date: d.toISOString().slice(0, 10), views, favorites, orders, revenue: Math.round(orders * (22 + seed(k + 3) * 12)) });
+  }
+  const sum = (a, f) => a.reduce((s, x) => s + x[f], 0);
+  const last = out.slice(-7), prev = out.slice(-14, -7);
+  const change = (f) => { const a = sum(last, f), b = sum(prev, f); return b ? Math.round((a - b) / b * 100) : 0; };
+  return { sample: true, days: out, week: { views: sum(last, 'views'), favorites: sum(last, 'favorites'), orders: sum(last, 'orders'), revenue: sum(last, 'revenue') },
+    change: { views: change('views'), favorites: change('favorites'), orders: change('orders'), revenue: change('revenue') } };
+}
