@@ -35,7 +35,7 @@ export async function onboardingState() {
       import: list.length > 0,
       review: list.length > 0 && reviewed === list.length,
     },
-    counts: { products: list.length, reviewed, orders: (await orders().all()).length },
+    counts: { products: list.length, reviewed, orders: (await orders().all()).filter((o) => PLATFORM_IDS.includes(o.platform)).length },
   };
 }
 
@@ -451,6 +451,7 @@ export async function applyGap(gapId) {
 export async function platformAnalysis(platform) {
   const r = PLATFORMS[platform];
   if (!r) throw new Error(`Unknown platform ${platform}`);
+  if (!PLATFORM_IDS.includes(platform)) throw new Error(`${r.name} is coming soon`);
   const cat = await products().all();
   const fit = { great: 0, good: 0, weak: 0, ineligible: 0, notReviewed: 0 };
   for (const p of cat) fit[p.drafts?.[platform]?.fit || 'notReviewed']++;
@@ -471,9 +472,9 @@ async function seedDemoOrders(items) {
   const demo = [
     { platform: 'etsy', buyer: 'Maya R.', i: 0, size: 'M', h: 30, ship: { city: 'Portland', state: 'OR', country: 'US' }, gift: true, note: 'It\'s a birthday gift, could you skip the receipt?' },
     { platform: 'etsy', buyer: 'Tom B.', i: 10, size: 'L', h: 52, ship: { city: 'Leeds', state: '', country: 'GB' } },
-    { platform: 'ebay', buyer: 'denimhunter88', i: 19, size: '32x32', h: 20, ship: { city: 'Austin', state: 'TX', country: 'US' } },
-    { platform: 'amazon', buyer: 'Amazon customer', i: 1, size: 'XL', h: 6, ship: { city: 'Columbus', state: 'OH', country: 'US' }, qty: 2 },
-    { platform: 'ebay', buyer: 'kj_vintage', i: 14, size: 'S', h: 70, ship: { city: 'Toronto', state: 'ON', country: 'CA' } },
+    { platform: 'etsy', buyer: 'denimhunter88', i: 19, size: '32x32', h: 20, ship: { city: 'Austin', state: 'TX', country: 'US' } },
+    { platform: 'etsy', buyer: 'Marisol R.', i: 1, size: 'XL', h: 6, ship: { city: 'Columbus', state: 'OH', country: 'US' }, qty: 2 },
+    { platform: 'etsy', buyer: 'kj_vintage', i: 14, size: 'S', h: 70, ship: { city: 'Toronto', state: 'ON', country: 'CA' } },
     { platform: 'etsy', buyer: 'Priya S.', i: 4, size: '2XL', h: 3, ship: { city: 'Raleigh', state: 'NC', country: 'US' } },
   ];
   for (const [k, o] of demo.entries()) {
@@ -499,7 +500,7 @@ export async function syncOrders() {
 export async function listOrders({ status } = {}) {
   const all = await orders().all();
   const withPlans = await Promise.all(all.map(async (o) => ({ ...o, plan: await fulfilmentPlan(o) })));
-  return withPlans.filter((o) => !status || o.status === status).sort((a, b) => (a.plan.shipBy < b.plan.shipBy ? -1 : 1));
+  return withPlans.filter((o) => PLATFORM_IDS.includes(o.platform) && (!status || o.status === status)).sort((a, b) => (a.plan.shipBy < b.plan.shipBy ? -1 : 1));
 }
 
 /** How to fulfil one order: ship-by date, carrier, packing and the platform's steps. */
@@ -594,5 +595,9 @@ export async function shopActivity({ count = 6 } = {}) {
 export async function recheckAll() {
   let n = 0;
   for (const p of await products().all()) { await products().put(withChecks(p)); n++; }
+  // Demo orders from before eBay/Amazon became "coming soon" move to Etsy; real ones are only hidden.
+  for (const o of await orders().all()) {
+    if (o.demo && !PLATFORM_IDS.includes(o.platform)) await orders().put({ ...o, platform: 'etsy', externalId: String(o.externalId).replace(/^[A-Z]+/, 'ETSY'), buyer: o.buyer === 'Amazon customer' ? 'Marisol R.' : o.buyer });
+  }
   return n;
 }

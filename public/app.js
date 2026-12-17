@@ -2,7 +2,10 @@ import { startActivity } from './activity.js';
 // Store Manager UI. Every action calls the same tools agents use over MCP: POST /api/tools/<name>.
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const PLAT = { etsy: 'Etsy', ebay: 'eBay', amazon: 'Amazon' };
+const PLAT = { etsy: 'Etsy' }; // live marketplaces
+const SOON = { ebay: 'eBay', amazon: 'Amazon' };
+const soonChips = () => Object.values(SOON).map((n) => `<span class="chip soon">${n} · Coming soon</span>`).join('');
+const soonTabs = () => Object.values(SOON).map((n) => `<button role="tab" class="soon" disabled aria-disabled="true">${n} <span class="small">Coming soon</span></button>`).join('');
 const STATUS = { on_track: 'On track', needs_work: 'Needs work', blocked: 'Blocked' };
 const SEV = { blocker: 'Blocker', major: 'Major', minor: 'Minor' };
 let state = {};
@@ -154,11 +157,12 @@ function fixControl(p, f) {
 
 async function product(id) {
   const p = await tool('get_product', { productId: id });
-  const open = p.findings.filter((f) => f.status === 'open');
+  const open = p.findings.filter((f) => f.status === 'open' && (f.platform === 'all' || PLAT[f.platform]));
   const order = { blocker: 0, major: 1, minor: 2 };
-  const fs = [...p.findings].sort((a, b) => (a.status !== 'open') - (b.status !== 'open') || order[a.severity] - order[b.severity]);
+  const fs = [...p.findings].filter((f) => f.platform === 'all' || PLAT[f.platform]).sort((a, b) => (a.status !== 'open') - (b.status !== 'open') || order[a.severity] - order[b.severity]);
   const safe = open.filter((f) => f.fix?.patch && !f.fix.partial).length;
   const r = p.readiness;
+  if (!PLAT[ui.productTab]) ui.productTab = 'etsy';
   const d = p.drafts?.[ui.productTab];
   const limit = { etsy: 140, ebay: 80, amazon: 200 }[ui.productTab];
   $('#work').innerHTML = `
@@ -168,7 +172,7 @@ async function product(id) {
         <div class="row">${(p.images || []).slice(1, 5).map((im) => `<img src="${esc(im.src)}" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:6px;background:var(--panel)">`).join('')}</div></div>
       <div class="stack" style="flex:1 1 320px;min-width:0">
         <div class="row between" style="align-items:flex-start"><h1 style="font-size:24px">${esc(p.title || 'Untitled')}</h1><span class="score ${r.status}" style="font-size:32px">${r.overall}</span></div>
-        <div class="row"><span class="chip ${r.status}">${STATUS[r.status]}</span>${Object.entries(PLAT).map(([k, n]) => `<span class="chip ${r.platforms[k].blocked ? 'bad' : r.platforms[k].score >= 80 ? 'ok' : 'warn'}">${n} ${r.platforms[k].blocked ? 'blocked' : r.platforms[k].score}</span>`).join('')}</div>
+        <div class="row"><span class="chip ${r.status}">${STATUS[r.status]}</span>${Object.entries(PLAT).map(([k, n]) => `<span class="chip ${r.platforms[k].blocked ? 'bad' : r.platforms[k].score >= 80 ? 'ok' : 'warn'}">${n} ${r.platforms[k].blocked ? 'blocked' : r.platforms[k].score}</span>`).join('')}${soonChips()}</div>
         <dl class="kv">${[['Type', p.productType], ['Price', p.price != null ? `$${p.price}` : ''], ['Cost', p.cost != null ? `$${p.cost}` : ''], ['Sizes', (p.sizes || []).join(', ')], ['Colours', (p.colors || []).join(', ')], ['Fabric', [p.material, p.weight].filter(Boolean).join(', ')], ['Fit', p.fit], ['Print', p.printMethod], ['Source', p.source?.type]].map(([k, v]) => `<dt>${k}</dt><dd>${v ? esc(v) : '<span class="muted">missing</span>'}</dd>`).join('')}</dl>
         ${p.review ? `<p class="small muted" style="margin:0">Agent: ${esc(p.review.summary || '')}</p>` : ''}
         <div class="row"><button class="btn primary" id="review">${p.review ? 'Review again' : 'Review with the agent'}</button>${safe ? `<button class="btn outline" id="fixall">Apply ${safe} safe fix${safe > 1 ? 'es' : ''}</button>` : ''}${p.history?.length ? '<button class="btn ghost" id="undo">Undo last change</button>' : ''}${pluginActions('product', `productId=${encodeURIComponent(p._id)}`)}</div>
@@ -182,7 +186,7 @@ async function product(id) {
         <span class="row">${fixControl(p, f)}</span></div>`).join('') : '<p class="muted">Nothing to fix. Nice.</p>'}
     </section>
     <section class="card stack">
-      <div class="tabs" role="tablist">${Object.entries(PLAT).map(([k, n]) => `<button role="tab" aria-selected="${ui.productTab === k}" class="${ui.productTab === k ? 'on' : ''}" data-tab="${k}">${n}${p.drafts?.[k] ? ` · ${p.drafts[k].status}` : ''}</button>`).join('')}</div>
+      <div class="tabs" role="tablist">${Object.entries(PLAT).map(([k, n]) => `<button role="tab" aria-selected="${ui.productTab === k}" class="${ui.productTab === k ? 'on' : ''}" data-tab="${k}">${n}${p.drafts?.[k] ? ` · ${p.drafts[k].status}` : ''}</button>`).join('')}${soonTabs()}</div>
       ${d ? `
         <div class="row"><span class="chip ${d.fit === 'ineligible' ? 'bad' : d.fit === 'weak' ? 'warn' : 'ok'}">Fit: ${esc(d.fit)}</span><span class="small muted">${esc(d.fit_reason || '')}</span></div>
         <div><label>Title · ${(d.title || '').length}/${limit}</label><div style="font-weight:600">${esc(d.title)}</div></div>
@@ -216,11 +220,12 @@ function confirmPublish(pl) {
 // ---------- Platforms ----------
 async function platforms(arg) {
   if (arg && PLAT[arg]) ui.platform = arg;
+  if (!PLAT[ui.platform]) ui.platform = 'etsy';
   const a = await tool('platform_analysis', { platform: ui.platform });
   const gaps = a.gaps.filter((g) => !g.done);
   $('#work').innerHTML = `
     <div class="row between"><div class="page-head"><img src="/illustrations/globe.png" alt=""><div><h1>Platforms</h1><p class="muted" style="margin:4px 0 0">Where your catalog fits, what sells and what buyers search for but don't find.</p></div></div><button class="btn outline" id="refresh">Refresh gaps</button></div>
-    <div class="tabs" role="tablist">${Object.entries(PLAT).map(([k, n]) => `<button role="tab" aria-selected="${ui.platform === k}" class="${ui.platform === k ? 'on' : ''}" data-p="${k}">${n}</button>`).join('')}</div>
+    <div class="tabs" role="tablist">${Object.entries(PLAT).map(([k, n]) => `<button role="tab" aria-selected="${ui.platform === k}" class="${ui.platform === k ? 'on' : ''}" data-p="${k}">${n}</button>`).join('')}${soonTabs()}</div>
     <div class="grid3">
       <div class="card soft"><label>Ready to list</label><div class="score">${a.ready}<span class="muted" style="font-size:15px">/${a.total}</span></div><div class="small muted">no blockers on ${esc(a.name)}</div></div>
       <div class="card soft"><label>Fit (from agent drafts)</label><div class="small">Great ${a.fit.great} · Good ${a.fit.good} · Weak ${a.fit.weak} · Not eligible ${a.fit.ineligible}${a.fit.notReviewed ? ` · Not reviewed ${a.fit.notReviewed}` : ''}</div></div>

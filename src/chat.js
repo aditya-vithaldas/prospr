@@ -9,7 +9,7 @@ import { logActivity } from './db.js';
  */
 const sessions = new Map();
 
-const SYSTEM = () => `You are the store manager's onboarding agent, helping a small fashion seller (t-shirts first) get their products listed well on Etsy, eBay and Amazon.
+const SYSTEM = () => `You are the store manager's onboarding agent, helping a small fashion seller (t-shirts first) get their products listed well on Etsy (the only live marketplace; eBay and Amazon are coming soon, so never offer drafts, scores or orders for them).
 Use the tools to look things up and do the work; don't ask the seller to do what a tool can do. Prefer one-click fixes (apply_fix, apply_all_fixes, apply_gap) over free-form edits. Never invent product facts. Keep replies short: what you did, and what needs the seller (with the product name).
 Connecting a store and signing in happen in the UI only; if needed, tell the seller to use the Onboard screen.
 

@@ -152,3 +152,8 @@ input:focus, textarea:focus { box-shadow: 0 0 0 3px var(--accent-soft); }
 .act-do:disabled { opacity: .7; cursor: default; }
 .act-foot em { font-style: normal; font-size: 11px; color: #8C8781; margin-left: auto; }
 @media (prefers-reduced-motion: reduce) { .act { animation: none; } }
+
+/* Marketplaces that aren't live yet */
+.chip.soon{background:transparent;border:1px dashed var(--line);color:var(--ink3, #8a8a8f)}
+.tabs button.soon{opacity:.55;cursor:not-allowed}
+.tabs button.soon .small{margin-left:4px;font-weight:400}

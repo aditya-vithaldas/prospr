@@ -41,7 +41,10 @@ export const PLATFORMS = {
   },
 };
 
-export const PLATFORM_IDS = Object.keys(PLATFORMS);
+/** Live marketplaces. eBay and Amazon rules stay above for later but are "coming soon": no checks, drafts, scores or orders. */
+export const COMING_SOON = ['ebay', 'amazon'];
+export const ALL_PLATFORM_IDS = Object.keys(PLATFORMS);
+export const PLATFORM_IDS = ALL_PLATFORM_IDS.filter((id) => !COMING_SOON.includes(id));
 
 export function netAfterFees(platform, price) {
   if (!price) return null;

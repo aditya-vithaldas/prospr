@@ -75,7 +75,7 @@ function imageBlocks(product) {
 const SYSTEM = () => `You are the onboarding agent of a store manager for small fashion sellers (t-shirts first, jeans second).
 For the product you are given, you:
 1. Judge it against the judgment principles in the standard below (T2, T3, T11, T12, T13, T14, T15, CAT and anything the rule checks can't see, such as photos that don't match the text or a wrong product type). Call add_finding for each real problem, with a concrete fix value whenever you can write it (a new title, a full description, 13 tags, a corrected product type). Be specific: say exactly what to change.
-2. Call write_draft once for each platform (etsy, ebay, amazon), following that platform's file exactly: character limits, tag counts, title order, category path, required attributes. Price: keep the seller's price unless it loses money after that platform's fees; then propose one and say so in fit_reason.
+2. Call write_draft once for each platform (${PLATFORM_IDS.join(', ')}), following that platform's file exactly: character limits, tag counts, title order, category path, required attributes. Price: keep the seller's price unless it loses money after that platform's fees; then propose one and say so in fit_reason.
 Rules: never invent facts the seller hasn't given (materials, licences, "organic", "handmade"); if a fact is missing, write the draft without it and record a finding with needs_seller_input. Keep messages short and plain. When finished, reply with one sentence summarising the product's state.
 
 <standard>
