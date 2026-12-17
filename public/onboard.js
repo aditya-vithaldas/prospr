@@ -47,7 +47,7 @@ const back = (fn) => { const b = $('#back'); if (b) b.onclick = fn; };
 function landing() {
   show(`<div class="land">
     <div>
-      <span class="eyebrow">Prospr · Your online sales manager</span>
+      <img src="/logo.svg" alt="" class="hero-logo"><span class="eyebrow">Prospr · Your online sales manager</span>
       <h1 class="hero">You create what you want to sell.<br><span>We decide how to sell it.</span></h1>
       <ul>
         <li><span class="tick">${I.tick}</span><div><b>Every listing checked against what sells</b></div></li>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Prospr">
+  <path d="M22 8 L10 14 L4 26 L14 31 L16 27 L16 56 L48 56 L48 27 L50 31 L60 26 L54 14 L42 8 C40 13 36 15 32 15 C28 15 24 13 22 8 Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M22 8 L10 14 L4 26 L14 31 L16 27 L16 56 L48 56 L48 27 L50 31 L60 26 L54 14 L42 8 C40 13 36 15 32 15 C28 15 24 13 22 8 Z" fill="#2F5BEA" stroke="#1B1B1F" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M24 46 L31 38 L35 42 L42 33" fill="none" stroke="#FFD54A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M37 32 L42.5 32.5 L42 38" fill="none" stroke="#FFD54A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
