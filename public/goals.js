@@ -44,7 +44,7 @@ function render() {
   select('aside').innerHTML = '<div><small>Weekly revenue</small><strong>'+money(revenue)+' / '+money(goal)+'</strong><progress value="'+revenue+'" max="'+goal+'"></progress><p>Margin floor · '+floor+'%'+(revenue?' <br>Week to date · 35%':'')+'</p>'+
     (step>=2?'<hr><p>'+total+' products · '+passing+' pass<br>'+(total-passing)+' need attention</p>':'')+'</div><div><small>Your sales partner</small>'+advice[step]+'</div>';
   const screen = (title,body,button,action=()=>advance(),skip='')=>{
-    select('section').innerHTML = '<article><small>'+day+' &nbsp; / &nbsp; '+steps[step]+'</small><h1>'+title+'</h1>'+body+
+    select('section').innerHTML = '<article><small>'+day+' &nbsp; / &nbsp; '+(step===7||step===8?'Daily check-in':steps[step])+'</small><h1>'+title+'</h1>'+body+
       '<div class="line">'+(button?'<button class="primary" id="next">'+button+'</button>':'')+(skip?'<button id="skip">'+skip+'</button>':'')+'</div></article>'+(step?'<button id="back">← Back and undo</button>':'');
     if(button) select('#next').onclick = action;
     if(skip) select('#skip').onclick = ()=>advance();
