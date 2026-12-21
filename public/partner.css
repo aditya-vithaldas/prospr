@@ -6,7 +6,6 @@ main{width:min(92vw,51em)}
 .opportunity b{font-size:1.55em;letter-spacing:-.04em;text-align:center;color:var(--accent)}
 .opportunity small{display:block}
 .opportunity strong{color:var(--green)}
-.focus{color:var(--accent)}
 .source{background:#edf2ff;color:#21469c;border-radius:20px;padding:.45em 1em;font-size:.86em}
 .composer{position:relative}
 .composer .prompt{min-height:2.55em}
@@ -19,14 +18,14 @@ main{width:min(92vw,51em)}
 .listing small{display:block}
 .listing+.listing{border-top:1px solid var(--line);padding-top:.6em}
 .track{height:.75em;background:#eeeae2;position:relative;border-radius:1em;margin:.9em 0}
-.track div{width:43.2%;height:100%;border-radius:1em;background:var(--accent);animation:fill 1s ease-out}
+.track div{width:43.2%;height:100%;border-radius:1em;background:var(--accent);animation:fill .45s ease-out}
 .track:after{content:'';position:absolute;left:50%;top:-.28em;height:1.3em;border-left:2px solid var(--ink)}
 @keyframes fill{from{width:0}}
 .entry{padding:1em 0;display:flex;gap:1em;align-items:center}
 .entry+.entry{border-top:1px solid var(--line)}
 .entry div:first-child{flex:1}
 .entry small{display:block}
-.entry button,.branch{font-size:.87em;padding:.6em 1em}
+.entry button{font-size:.87em;padding:.6em 1em}
 .entry button{background:#edf2ff;color:#1c459f}
 .entry button:disabled{background:#e8f4eb;color:var(--green);cursor:default}
 .entry b{font-size:1.08em}
@@ -44,3 +43,15 @@ th{font-size:.82em;color:var(--gray)}
 .ideas span{font-size:.85em}
 @media(max-width:650px){.entry{flex-wrap:wrap;gap:.4em}.entry div:first-child{min-width:100%}.opportunity{gap:.4em;grid-template-columns:2em 1fr auto}.opportunity b{font-size:1.2em}.ideas{flex-direction:column}.ideas img{display:inline;width:4em;height:4em;vertical-align:middle}.panel{padding:.9em}.prompt{font-size:1.55em}.composer .row{gap:.6em}.scroll{font-size:.86em}}
 @media(prefers-reduced-motion:reduce){.track div{animation:none}}
+
+@media(max-width:540px){
+  .row>.portraits{flex:0 0 100%}
+  .row>.portraits img{width:3.1em;height:3.1em}
+  .row:has(.portraits){flex-wrap:wrap}
+  .source{font-size:.77em;padding:.6em}
+  .send{font-size:.84em;padding:.6em .8em}
+  .panel:has(table){overflow-x:auto;padding:.6em}
+  table{font-size:.86em}
+  .listing{align-items:flex-start}
+  .listing img{width:3.6em;height:3.6em}
+}

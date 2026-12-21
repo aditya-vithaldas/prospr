@@ -39,19 +39,24 @@ function show(kicker,title,body,actions=[]){
 const panel = s => '<div class="panel">'+s+'</div>';
 const note = s => '<div class="note">'+s+'</div>';
 const faces = '<div class="portraits">'+Object.values(art).map(src=>'<img alt="" src="'+src+'">').join('')+'</div>';
-function samples(){
-  return designs.slice(0,2).map(([id,before,after,tag])=>
+function samples(group){
+  return group.slice(0,2).map(([id,before,after,tag])=>
     `<div class="listing"><img src="${art[id]}" alt=""><div><small>${before} →</small><b>${after}</b><small>Add tag · ${tag}</small></div></div>`).join('');
 }
 function batch(count){
   const first=count===58;
   const start=first?1:59;
+  const group=first?designs:[
+    ['wave','Breakers','Ocean Wave Tee | Breakers','ocean wave'],
+    ['sunrise','Trail Series','Mountain Sunrise T-Shirt | Trail Series','mountain graphic'],
+    ['pine','Woodland','Pine Tree T-Shirt | Woodland','forest tee']
+  ];
   const rows=Array.from({length:count},(_,i)=>{
-    const [,before,after,tag]=designs[i%3];
+    const [,before,after,tag]=group[i%group.length];
     return '<tr><td>#'+(start+i)+'</td><td>'+before+'</td><td>'+after+'</td><td>'+tag+'</td></tr>';
   }).join('');
   show('Prospr · Etsy only · Sample variants',count+' listings, one decision.',
-    panel(samples())+
+    panel(samples(group))+
     '<details><summary>Inspect all '+count+' variant edits</summary><div class="scroll"><table><tr><th>ID</th><th>Before</th><th>Proposed title</th><th>Tag</th></tr>'+rows+'</table></div></details>'+
     note('Titles and tags only. No price changes, ad spend or purchase orders.'),
     [['Approve '+count+' edits',()=>first?move('approved',{approved:58}):move('feed',{extra:43})],
