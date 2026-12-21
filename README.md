@@ -19,6 +19,16 @@ Connect (Etsy live / demo shop · web page · folder)
   → MCP             same tools over stdio and HTTP        src/tools.js, src/mcp.js, mcp.js
 ```
 
+## Seller story
+
+Open [Prospr’s guided conversation](http://localhost:3220/story.html) on the
+running server. Send the prepared weekly goal, inspect two missed searches,
+edit the titles and approve the sample Etsy changes. Follow the size guide and
+youth tee decision through the next two check-ins. Use Back to revisit a choice
+or Replay to reset. All replies, prices, orders and search data are illustrative.
+The preview checks words locally. No credentials, writes or real shop calls
+are involved.
+
 ## Seller goal walkthrough
 
 With the server running, open [Selerate Studio](http://localhost:3220/goals.html)
