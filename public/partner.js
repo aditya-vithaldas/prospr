@@ -94,7 +94,7 @@ function render(){
       const items=[
         ['more','Review 43',extra,'43 more search fixes.','Similar gaps in your titles and tags.'],
         ['ideas','Explore ideas',brief,'Oversized tees are trending.','Three of your designs could work in a new cut.'],
-        ['stock','Review stock',prepared,'Six sizes are running low.','Less than 12 days of stock left.']
+        ['stock','Review stock',prepared,'Six variants are running low.','Less than 12 days of stock left.']
       ];
       const next=items.find(r=>!r[2]);
       const tail='<div class="links">'+items.filter(r=>r!==next).map(([k,t,done])=>'<button data-page="'+k+'" '+(done?'disabled':'')+'>'+(done?({more:'43 queued',ideas:brief,stock:'111 units drafted'})[k]+' ✓':t+' ↗')+'</button>').join('')+'</div>';
