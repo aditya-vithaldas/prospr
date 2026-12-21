@@ -19,6 +19,14 @@ Connect (Etsy live / demo shop · web page · folder)
   → MCP             same tools over stdio and HTTP        src/tools.js, src/mcp.js, mcp.js
 ```
 
+## Partner experience
+
+Open [Prospr’s quarterly plan](http://localhost:3220/partner.html) on the running
+server. Send the prepared 25% growth goal, review overlapping opportunities and
+approve a batch of Etsy edits or choose monitoring only. Return at mid-quarter
+to explore the feed in any order. The catalogue, forecasts and actions are
+illustrative. Replay clears all decisions. This page makes no marketplace calls.
+
 ## Seller story
 
 Open [Prospr’s guided conversation](http://localhost:3220/story.html) on the
