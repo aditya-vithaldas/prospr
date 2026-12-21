@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prospr · Selerate Studio</title>
+<link rel="stylesheet" href="app.css">
+<style>
+body{background:var(--paper);font-size:15px}
+header,main{max-width:1180px;margin:auto;padding:20px}
+header,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--border)}
+header img{width:34px}header b{font-size:22px}
+header button{margin-left:auto}
+main{display:grid;grid-template-columns:158px minmax(0,1fr) 272px;gap:22px}
+nav p{padding:9px 12px;color:var(--ink2);margin:4px 0}
+.active{color:var(--accent-ink);background:var(--accent-soft);border-radius:10px;font-weight:600}
+section,aside{min-width:0}article,aside>div{background:white;border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:16px}
+h1{font-size:clamp(25px,3vw,34px);line-height:1.16;letter-spacing:-.03em}
+h2{font-size:19px;line-height:1.3}
+small{display:block;color:var(--ink2);margin-bottom:10px;font-weight:600}
+p{color:var(--ink2);margin:10px 0 16px}
+button,input{border-radius:10px;border:1px solid var(--border2);padding:11px 15px;background:white}
+button{cursor:pointer;font-weight:600}
+button:hover{border-color:var(--accent)}
+.primary{background:var(--accent);color:white;border-color:transparent}
+input{display:block;width:100%;margin-top:5px;font-weight:650;font-size:21px}
+label{flex:1;min-width:135px}
+.hero{float:right;width:33%;max-height:160px;object-fit:contain}
+.item{display:flex;gap:15px;padding:14px 0;border-top:1px solid var(--border);align-items:center}
+.item img{width:68px;height:76px;object-fit:cover;border-radius:10px}
+.item p{margin:4px 0;font-size:14px}
+.output{padding:14px;background:var(--accent-soft);border-radius:12px;margin:14px 0;line-height:1.65}
+aside strong{display:block;font-size:24px}
+progress{width:100%;accent-color:var(--accent)}
+aside p{font-size:14px}
+details{margin:12px 0}summary{cursor:pointer;color:var(--accent-ink)}
+article{animation:appear .24s ease-out}
+@keyframes appear{from{transform:translateY(6px);opacity:.5}}
+@media(max-width:900px){main{grid-template-columns:1fr}nav{display:flex;overflow:auto;white-space:nowrap}nav p{padding:5px}main,header{padding:14px}article{padding:16px}}
+@media(prefers-reduced-motion:reduce){article{animation:none}}
+</style>
+<header><img src="logo.svg" alt=""><b>Prospr</b> Selerate Studio <span class="chip warn">Sample data · No live actions</span><button id="restart">Start over</button></header>
+<main><nav aria-label="Progress"></nav><section aria-live="polite"></section><aside></aside></main>
+<script src="goals.js"></script>
+</html>

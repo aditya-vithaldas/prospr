@@ -19,6 +19,17 @@ Connect (Etsy live / demo shop · web page · folder)
   → MCP             same tools over stdio and HTTP        src/tools.js, src/mcp.js, mcp.js
 ```
 
+## Seller goal walkthrough
+
+With the server running, open [Selerate Studio](http://localhost:3220/goals.html)
+(or use your configured port). Set a weekly target and margin floor, inspect the
+sample audit, approve or defer changes, and follow two daily check-ins. Use
+**Back and undo** to revisit a decision. Reloading resets the walkthrough.
+
+This is an isolated simulation with illustrative listings and fixed daily results.
+It uses sample photos, never calls marketplace or MCP tools, and does not change
+your connected shop or local catalog.
+
 ## Run
 
 Needs Node 22+.
